@@ -58,6 +58,17 @@ Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with t
 - **Add** — use the form at the top to add a new place (name + path + optional tags). Click the **…** button next to the path input to open a native folder picker instead of typing the path manually.
 - **Remove** — click the red **✕** button on any row (shows a confirmation prompt)
 
+### Window controls
+
+The header includes **minimize** (−) and **quit** (×) buttons in the top-right corner, next to the theme toggle.
+
+| Button | Action |
+|--------|--------|
+| **−** | Minimize the window |
+| **×** | Fully exit the app (same as Shift+close) |
+
+The quit button turns red on hover. You can also close the window normally — it hides to the system tray instead of exiting.
+
 ### System Tray
 
 The app lives in the system tray. Closing the window hides it to the tray instead of exiting — the app stays running for quick access.
