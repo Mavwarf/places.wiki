@@ -90,6 +90,31 @@ This helps you see which projects are active and which bookmarks you can clean u
 
 Both the CLI and the desktop app read the same `~/.config/places/places.json`. Add a place from the GUI and it's immediately available in the terminal, and vice versa.
 
+## Organizing with tags
+
+When your list of places grows, tags help you filter by context:
+
+```bash
+# Tag places by context
+p tag api work
+p tag frontend work
+p tag dotfiles personal
+p tag nvim personal
+
+# Filter to just work projects
+p list --tag work
+
+# Or browse only personal places
+p list --tag personal
+
+# List all tags with counts
+p tags
+  personal  (2 places)
+  work      (2 places)
+```
+
+The desktop app shows a tag filter bar and tag badges on each place — click to filter, click **+** to add, click **×** to remove.
+
 ## Pairing with Claude Code
 
 The desktop app has a dedicated **Claude** button that opens PowerShell at a directory and immediately starts `claude`. This is useful when you manage multiple Claude Code sessions across projects — one click to start a new session in the right directory.

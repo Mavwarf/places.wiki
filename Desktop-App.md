@@ -41,9 +41,21 @@ Each place has buttons to open the directory in different contexts:
 
 Buttons only appear for places where the directory exists.
 
+### Tags
+
+Places can be organized with tags. The app provides full tag management:
+
+- **Tag badges** — each place shows its tags as accent-colored chips
+- **Remove tag** — click the **×** on a tag badge to remove it
+- **Add tag** — click the **+** button on a place to add a tag via prompt
+- **Filter bar** — when tags exist, a row of tag chips appears between the sort bar and the place list. Click a tag to filter, click **All** to reset.
+- **Tags on add** — the add form includes a comma-separated tags input field
+
+Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with the CLI (same `places.json`).
+
 ### Add and remove
 
-- **Add** — use the form at the top to add a new place (name + path). Click the **…** button next to the path input to open a native folder picker instead of typing the path manually.
+- **Add** — use the form at the top to add a new place (name + path + optional tags). Click the **…** button next to the path input to open a native folder picker instead of typing the path manually.
 - **Remove** — click the red **✕** button on any row (shows a confirmation prompt)
 
 ### System Tray
@@ -74,6 +86,18 @@ Click the theme toggle button in the top-right corner to cycle through 6 color s
 | **Gruvbox** | Warm retro browns |
 
 Your selection is saved in the browser's localStorage and persists across sessions.
+
+### Screenshot mode
+
+Press **S** (when not focused on an input field) to toggle screenshot mode. A yellow **"screenshot"** badge appears in the header when active.
+
+| What | Behavior |
+|------|----------|
+| **All places** | Names are replaced with fantasy names (aurora, nebula, cascade, etc.) |
+| **Work-tagged places** | Directory paths are also anonymized — keeps the `C:\dev\repos\` prefix but replaces the rest with fake project names |
+| **Non-work places** | Paths are shown as-is |
+
+Mappings are stored in localStorage so the same real name always maps to the same fake name. Press **S** again to toggle off.
 
 ### Shared config
 

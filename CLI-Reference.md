@@ -4,7 +4,7 @@ All commands work through the `p` shell wrapper or directly via `places`.
 
 ## Commands
 
-### `p add [name] [path]`
+### `p add [name] [path] [--tag <tag>...]`
 
 Save a directory bookmark.
 
@@ -12,11 +12,13 @@ Save a directory bookmark.
 p add api              # Save current directory as "api"
 p add api ~/projects   # Save a specific path as "api"
 p add                  # Save current directory, using its basename as the name
+p add api --tag work --tag backend   # Save with tags
 ```
 
 - If `name` is omitted, the directory's basename is used
 - If `path` is omitted, the current working directory is used
 - Paths are resolved to absolute paths
+- `--tag` is repeatable — attach multiple tags on creation
 
 ### `p <name>`
 
@@ -45,17 +47,22 @@ Browse all places interactively with arrow keys.
 - Press Enter to cd to the selected place
 - Press Esc or `x` to cancel
 
-### `p list [--json]`
+### `p list [--json] [--tag <tag>]`
 
 List all saved places with usage stats. Alias: `p ls`.
 
 ```bash
 p list
-  api       ~/projects/api       (added Mar 1, 5 uses, last: Mar 1 14:10)
+  api       ~/projects/api       (added Mar 1, 5 uses, last: Mar 1 14:10) [backend, work]
   frontend  ~/projects/frontend  (added Mar 1, 2 uses, last: Mar 1 13:50)
 
-p list --json    # Machine-readable JSON output
+p list --tag work    # Filter by tag
+p list --json        # Machine-readable JSON output
+p list --json --tag work   # Filtered JSON
 ```
+
+- Tags are shown as dim badges `[tag1, tag2]` after stats
+- `--tag` filters to only places with that tag
 
 ### `p rm <name>`
 
@@ -71,6 +78,35 @@ Rename a place, preserving its path and stats. Alias: `p mv`.
 
 ```bash
 p rename api backend
+```
+
+### `p tag <name> <tag>`
+
+Add a tag to an existing place.
+
+```bash
+p tag api work
+p tag api backend
+```
+
+- Tags are lowercase, trimmed, deduplicated, and sorted alphabetically
+
+### `p untag <name> <tag>`
+
+Remove a tag from a place.
+
+```bash
+p untag api backend
+```
+
+### `p tags`
+
+List all tags with a count of how many places use each.
+
+```bash
+p tags
+  backend  (2 places)
+  work     (5 places)
 ```
 
 ### `p stats`
@@ -200,7 +236,8 @@ Places are stored in `~/.config/places/places.json`:
       "path": "/home/user/projects/api",
       "added_at": "2026-03-01T13:50:17+01:00",
       "use_count": 5,
-      "last_used_at": "2026-03-01T14:10:42+01:00"
+      "last_used_at": "2026-03-01T14:10:42+01:00",
+      "tags": ["backend", "work"]
     }
   }
 }

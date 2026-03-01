@@ -10,7 +10,8 @@ Switching between project directories means typing long paths or hunting through
 - **Fuzzy matching** — `p ap` works too if there's only one match
 - **Interactive picker** — just type `p` to browse all places with arrow keys
 - **Usage tracking** — per-place stats (use count, last used, date added)
-- **Desktop app** — Wails v2 GUI with sorting, action buttons, Claude Code integration, system tray, and 6 color themes
+- **Tags** — organize places with tags (`--tag work`), filter with `p list --tag work`, tag badges and filter bar in the desktop app
+- **Desktop app** — Wails v2 GUI with sorting, action buttons, Claude Code integration, system tray, screenshot mode, and 6 color themes
 - **Shell hooks** — transparent `p()` wrapper for Bash, Zsh, PowerShell, and cmd.exe
 - **Zero dependencies** — single Go binary, stdlib only (CLI)
 - **Cross-platform** — Windows, macOS, Linux
