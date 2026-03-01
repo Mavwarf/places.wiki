@@ -45,7 +45,7 @@ Browse all places interactively with arrow keys.
 - Press Enter to cd to the selected place
 - Press Esc or `x` to cancel
 
-### `p list`
+### `p list [--json]`
 
 List all saved places with usage stats. Alias: `p ls`.
 
@@ -53,6 +53,8 @@ List all saved places with usage stats. Alias: `p ls`.
 p list
   api       ~/projects/api       (added Mar 1, 5 uses, last: Mar 1 14:10)
   frontend  ~/projects/frontend  (added Mar 1, 2 uses, last: Mar 1 13:50)
+
+p list --json    # Machine-readable JSON output
 ```
 
 ### `p rm <name>`
@@ -77,6 +79,33 @@ Show a usage summary across all places.
 
 ```bash
 p stats
+```
+
+### `p where`
+
+Print the place name for the current directory. Exits with code 1 if the directory is not bookmarked.
+
+```bash
+cd ~/projects/api
+p where        # prints: api
+```
+
+### `p exists <name>`
+
+Check if a place exists. Exits 0 if it does, 1 if it doesn't. Useful in scripts.
+
+```bash
+p exists api && echo "api is bookmarked"
+```
+
+### `p prune`
+
+Remove all places where the directory no longer exists on disk.
+
+```bash
+p prune
+Removed old-project (directory missing)
+Pruned 1 place(s).
 ```
 
 ### `p app`
