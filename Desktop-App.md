@@ -43,7 +43,7 @@ Buttons only appear for places where the directory exists.
 
 ### Add and remove
 
-- **Add** — use the form at the top to add a new place (name + path)
+- **Add** — use the form at the top to add a new place (name + path). Click the **…** button next to the path input to open a native folder picker instead of typing the path manually.
 - **Remove** — click the red **✕** button on any row (shows a confirmation prompt)
 
 ### System Tray
