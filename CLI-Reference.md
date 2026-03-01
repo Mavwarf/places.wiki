@@ -125,6 +125,16 @@ Removed old-project (directory missing)
 Pruned 1 place(s).
 ```
 
+### `p autostart [on|off]`
+
+Enable or disable starting the tray app on login (Windows only). Uses the Windows registry (`HKCU\...\Run`).
+
+```bash
+p autostart          # Show current status
+p autostart on       # Enable autostart
+p autostart off      # Disable autostart
+```
+
 ### `p app`
 
 Launch the desktop app (places dashboard). Requires `places-app.exe` to be next to `places.exe` on PATH.

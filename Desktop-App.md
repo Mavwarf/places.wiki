@@ -51,7 +51,7 @@ Buttons only appear for places where the directory exists.
 The app lives in the system tray. Closing the window hides it to the tray instead of exiting — the app stays running for quick access.
 
 - **Double-click** the tray icon to reopen the dashboard
-- **Right-click** for the context menu:
+- **Left-click** or **right-click** for the context menu:
 
 | Item | Action |
 |------|--------|
@@ -59,6 +59,21 @@ The app lives in the system tray. Closing the window hides it to the tray instea
 | **\<place name\>** | Submenu with PowerShell, Claude, cmd, Explorer actions |
 | **Refresh** | Reload places from `places.json` |
 | **Quit** | Fully exit the app |
+
+### Color themes
+
+Click the theme toggle button in the top-right corner to cycle through 6 color schemes:
+
+| Theme | Style |
+|-------|-------|
+| **Dark** | Tokyo Night (default) |
+| **Light** | Light backgrounds, dark text |
+| **Nord** | Cool blues |
+| **Dracula** | Deep purples |
+| **Solarized** | Solarized dark |
+| **Gruvbox** | Warm retro browns |
+
+Your selection is saved in the browser's localStorage and persists across sessions.
 
 ### Shared config
 
