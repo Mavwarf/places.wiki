@@ -17,7 +17,7 @@ This starts the app from the CLI. Requires `places-app.exe` to be next to `place
 All saved places are displayed as rows with:
 - **Name** — the bookmark shortcut
 - **Path** — full directory path
-- **Usage count** — how many times you've visited this place
+- **Usage count** — how many times you've visited this place, with relative last-used time (e.g. "5x · 2h ago")
 - **Missing badge** — shown when the directory no longer exists
 
 ### Sorting
@@ -25,7 +25,7 @@ All saved places are displayed as rows with:
 The sort bar at the top lets you order places by:
 - **Name** — alphabetical
 - **Most used** — highest use count first
-- **Last used** — most recently visited first
+- **Last used** — most recently visited first (default)
 - **Added** — most recently added first
 
 ### Action buttons
