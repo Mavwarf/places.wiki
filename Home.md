@@ -10,7 +10,7 @@ Switching between project directories means typing long paths or hunting through
 - **Fuzzy matching** — `p ap` works too if there's only one match
 - **Interactive picker** — just type `p` to browse all places with arrow keys
 - **Usage tracking** — per-place stats (use count, last used, date added)
-- **Desktop app** — Wails v2 GUI with sorting, action buttons, and Claude Code integration
+- **Desktop app** — Wails v2 GUI with sorting, action buttons, Claude Code integration, and system tray
 - **Shell hooks** — transparent `p()` wrapper for Bash, Zsh, PowerShell, and cmd.exe
 - **Zero dependencies** — single Go binary, stdlib only (CLI)
 - **Cross-platform** — Windows, macOS, Linux
@@ -39,6 +39,7 @@ p
 - Sortable place list (by name, most used, last used, date added)
 - Add and remove places from the GUI
 - Shared config — changes sync with the CLI
+- System tray — stays running in the background, double-click to reopen, right-click for quick actions
 
 ## Wiki contents
 

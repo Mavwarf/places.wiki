@@ -46,6 +46,20 @@ Buttons only appear for places where the directory exists.
 - **Add** — use the form at the top to add a new place (name + path)
 - **Remove** — click the red **✕** button on any row (shows a confirmation prompt)
 
+### System Tray
+
+The app lives in the system tray. Closing the window hides it to the tray instead of exiting — the app stays running for quick access.
+
+- **Double-click** the tray icon to reopen the dashboard
+- **Right-click** for the context menu:
+
+| Item | Action |
+|------|--------|
+| **Open Dashboard** | Show the main window |
+| **\<place name\>** | Submenu with PowerShell, Claude, cmd, Explorer actions |
+| **Refresh** | Reload places from `places.json` |
+| **Quit** | Fully exit the app |
+
 ### Shared config
 
 The desktop app reads and writes the same `~/.config/places/places.json` as the CLI. Changes made in the app are immediately visible in the terminal and vice versa.
