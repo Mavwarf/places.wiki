@@ -1,0 +1,153 @@
+# CLI Reference
+
+All commands work through the `p` shell wrapper or directly via `places`.
+
+## Commands
+
+### `p add [name] [path]`
+
+Save a directory bookmark.
+
+```bash
+p add api              # Save current directory as "api"
+p add api ~/projects   # Save a specific path as "api"
+p add                  # Save current directory, using its basename as the name
+```
+
+- If `name` is omitted, the directory's basename is used
+- If `path` is omitted, the current working directory is used
+- Paths are resolved to absolute paths
+
+### `p <name>`
+
+Jump to a saved place.
+
+```bash
+p api       # cd to the "api" directory
+p ap        # fuzzy match — works if unambiguous
+```
+
+- Supports fuzzy prefix matching
+- If multiple places match, lists them and exits with an error
+- Records a use (increments counter, updates last-used timestamp)
+
+### `p` / `p select`
+
+Browse all places interactively with arrow keys.
+
+```
+  > api          ~/projects/api
+    frontend     ~/projects/frontend
+  ↑/↓ navigate, Enter select, Esc cancel
+```
+
+- Sorted by most recent use
+- Press Enter to cd to the selected place
+- Press Esc or `x` to cancel
+
+### `p list`
+
+List all saved places with usage stats. Alias: `p ls`.
+
+```bash
+p list
+  api       ~/projects/api       (added Mar 1, 5 uses, last: Mar 1 14:10)
+  frontend  ~/projects/frontend  (added Mar 1, 2 uses, last: Mar 1 13:50)
+```
+
+### `p rm <name>`
+
+Remove a saved place.
+
+```bash
+p rm api
+```
+
+### `p rename <old> <new>`
+
+Rename a place, preserving its path and stats. Alias: `p mv`.
+
+```bash
+p rename api backend
+```
+
+### `p stats`
+
+Show a usage summary across all places.
+
+```bash
+p stats
+```
+
+### `p app`
+
+Launch the desktop app (places dashboard). Requires `places-app.exe` to be next to `places.exe` on PATH.
+
+```bash
+p app
+```
+
+### `p edit [editor]`
+
+Open `places.json` in your editor.
+
+```bash
+p edit           # Uses $EDITOR, falls back to notepad/vi
+p edit code      # Open in VS Code
+```
+
+### `p init`
+
+One-command setup. Auto-detects your shell, installs the `p` hook, and on Windows also creates `p.bat` for cmd.exe.
+
+```bash
+places init
+```
+
+### `p help`
+
+Show the help message.
+
+### `places shell-hook install`
+
+Install the `p()` shell function. See **[Shell Hooks](Shell-Hooks)** for details.
+
+```bash
+places shell-hook install                  # Auto-detect shell
+places shell-hook install --shell bash     # Specific shell
+places shell-hook install --shell cmd      # cmd.exe (creates p.bat)
+```
+
+### `places shell-hook uninstall`
+
+Remove the `p()` function from your shell config.
+
+```bash
+places shell-hook uninstall
+places shell-hook uninstall --shell bash
+```
+
+## Output conventions
+
+- **stdout** is reserved for machine-readable output — `go` and `select` print only the path
+- **stderr** is used for interactive UI (menus, prompts, error messages)
+- This separation is what allows the `p()` shell wrapper to capture the path and `cd` to it
+
+## Storage
+
+Places are stored in `~/.config/places/places.json`:
+
+```json
+{
+  "places": {
+    "api": {
+      "path": "/home/user/projects/api",
+      "added_at": "2026-03-01T13:50:17+01:00",
+      "use_count": 5,
+      "last_used_at": "2026-03-01T14:10:42+01:00"
+    }
+  }
+}
+```
+
+The config directory and file are auto-created on first use.

@@ -1,0 +1,95 @@
+# Use Cases
+
+## Jumping between projects
+
+The core use case. You work on multiple projects and need to switch between them frequently.
+
+```bash
+# Save your projects once
+cd ~/projects/api && p add api
+cd ~/projects/frontend && p add frontend
+cd ~/projects/infra && p add infra
+
+# Jump between them from anywhere
+p api
+p frontend
+p infra
+```
+
+No more typing long paths, searching shell history, or maintaining a mental map of directory structures.
+
+## Monorepo navigation
+
+Large monorepos have deeply nested paths. Bookmark the directories you visit most:
+
+```bash
+p add services   ~/work/monorepo/src/services
+p add shared     ~/work/monorepo/packages/shared
+p add deploy     ~/work/monorepo/infrastructure/deploy
+```
+
+## Quick access to config and tool directories
+
+Bookmark directories you need occasionally but can never remember the path to:
+
+```bash
+p add ssh        ~/.ssh
+p add nvim       ~/.config/nvim
+p add hosts      /etc
+p add tools      C:\dev\tools\cli
+```
+
+## Multi-terminal workflows
+
+When working with microservices, you often need terminals at different project roots. The desktop app (`p app`) makes this fast:
+
+1. Open the dashboard
+2. Click **PS** or **cmd** on each service to open terminals at those directories
+3. Click **Claude** to start a Claude Code session directly in a project
+
+No typing required — just click.
+
+## Fuzzy matching for speed
+
+Don't bother typing full names. Fuzzy matching resolves unambiguous prefixes:
+
+```bash
+p add kubernetes-config
+p add kafka-producer
+
+p kub    # jumps to kubernetes-config
+p kaf    # jumps to kafka-producer
+```
+
+If the prefix is ambiguous, `places` will tell you and list the matches.
+
+## Interactive browsing
+
+Forgot what you saved? Just type `p` with no arguments to browse:
+
+```
+  > api          ~/projects/api
+    frontend     ~/projects/frontend
+    infra        ~/projects/infra
+  ↑/↓ navigate, Enter select, Esc cancel
+```
+
+Places are sorted by most recent use, so your active projects float to the top.
+
+## Usage tracking
+
+`places` tracks how often and when you visit each directory:
+
+```bash
+p stats
+```
+
+This helps you see which projects are active and which bookmarks you can clean up.
+
+## Sharing config across tools
+
+Both the CLI and the desktop app read the same `~/.config/places/places.json`. Add a place from the GUI and it's immediately available in the terminal, and vice versa.
+
+## Pairing with Claude Code
+
+The desktop app has a dedicated **Claude** button that opens PowerShell at a directory and immediately starts `claude`. This is useful when you manage multiple Claude Code sessions across projects — one click to start a new session in the right directory.
