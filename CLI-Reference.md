@@ -81,6 +81,23 @@ Show a usage summary across all places.
 p stats
 ```
 
+### `p code <name>`
+
+Open a place in VS Code. Supports fuzzy matching.
+
+```bash
+p code api       # opens VS Code at the api directory
+p code ap        # fuzzy match works too
+```
+
+### `p shell <name>`
+
+Open a new terminal at a place. No shell hook needed — spawns a new window directly.
+
+```bash
+p shell api      # opens PowerShell (Windows) or $SHELL (Unix) at the api directory
+```
+
 ### `p where`
 
 Print the place name for the current directory. Exits with code 1 if the directory is not bookmarked.
