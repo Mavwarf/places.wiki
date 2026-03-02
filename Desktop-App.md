@@ -120,6 +120,8 @@ The header includes **pin** (📌), **minimize** (−), and **quit** (×) button
 
 The pin button turns accent-colored when active; the state is saved in localStorage and restored automatically on restart. The quit button turns red on hover. You can also close the window normally — it hides to the system tray instead of exiting.
 
+The window remembers its position and size between sessions (saved to `~/.config/places/window.json`). On first launch it uses the default 900×600 size.
+
 ### System Tray
 
 The app lives in the system tray. Closing the window hides it to the tray instead of exiting — the app stays running for quick access.
