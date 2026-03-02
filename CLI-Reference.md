@@ -17,6 +17,7 @@ p add api --tag work --tag backend   # Save with tags
 
 - If `name` is omitted, the directory's basename is used
 - If `path` is omitted, the current working directory is used
+- Names must use letters, numbers, hyphens, underscores, or dots (max 64 chars, must not start with a dash)
 - Paths are resolved to absolute paths
 - `--tag` is repeatable — attach multiple tags on creation
 

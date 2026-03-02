@@ -28,6 +28,8 @@ The sort bar at the top lets you order places by:
 - **Last used** — most recently visited first (default)
 - **Added** — most recently added first
 
+When places have equal sort values (e.g. never-used places sorted by "last used"), they are sorted alphabetically by name as a tiebreaker, so the order stays stable across auto-refreshes.
+
 ### Favorites
 
 Each place has a clickable star icon (★/☆) to toggle its favorite status. A ★ filter button in the sort bar lets you show only favorite places.
@@ -46,7 +48,7 @@ Each place has buttons to open the directory in different contexts:
 | **D1–D4** | Assign a virtual desktop |
 | **→** | Switch to the assigned virtual desktop (only shown when a desktop is set) |
 | **PS** | Open PowerShell at that directory |
-| **cl** | Open PowerShell and start Claude Code (`claude`) |
+| **cl** | Open PowerShell and start Claude Code — tab titled "Claude Code - \<name\>" |
 | **VS** | Open VS Code at that directory |
 | **>_** | Open cmd.exe at that directory |
 | **dir** | Open Windows Explorer at that directory |
@@ -140,6 +142,10 @@ Press **S** (when not focused on an input field) to toggle screenshot mode. A ye
 | **Non-work places** | Paths are shown as-is |
 
 Mappings are stored in localStorage so the same real name always maps to the same fake name. Press **S** again to toggle off.
+
+### External links
+
+Links in the dashboard footer (author website, GitHub repo) open in the system default browser instead of navigating inside the app window.
 
 ### Shared config
 
