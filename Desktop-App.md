@@ -28,6 +28,7 @@ The sort bar at the top lets you order places by:
 - **Most used** — highest use count first
 - **Last used** — most recently visited first (default)
 - **Added** — most recently added first
+- **Frecency** — frequency × recency combined; frequently used places that were also used recently rank highest, while old favorites gradually decay (~1 week half-life)
 
 When places have equal sort values (e.g. never-used places sorted by "last used"), they are sorted alphabetically by name as a tiebreaker, so the order stays stable across auto-refreshes.
 
