@@ -43,13 +43,15 @@ Each place has buttons to open the directory in different contexts:
 | Button | Action |
 |--------|--------|
 | **★/☆** | Toggle favorite status |
+| **D1–D4** | Assign a virtual desktop |
+| **→** | Switch to the assigned virtual desktop (only shown when a desktop is set) |
 | **PS** | Open PowerShell at that directory |
 | **cl** | Open PowerShell and start Claude Code (`claude`) |
 | **VS** | Open VS Code at that directory |
 | **>_** | Open cmd.exe at that directory |
 | **dir** | Open Windows Explorer at that directory |
 
-Buttons only appear for places where the directory exists (except the star toggle and desktop selector, which are always shown).
+Buttons only appear for places where the directory exists (except the star toggle, desktop selector, and → button, which are always shown).
 
 ### Virtual desktop
 
@@ -57,6 +59,8 @@ Each place has a dropdown to assign a virtual desktop (D1–D4). When launching 
 
 - Select **—** to clear the assignment (stays on current desktop)
 - Select **D1**–**D4** to assign a specific desktop
+- Click the **→** button next to the dropdown to switch to that desktop without launching anything
+- The **→** button only appears when a desktop is assigned
 - The setting is saved immediately and shared with the CLI
 - Requires `VirtualDesktopAccessor.dll` next to `places-app.exe`
 

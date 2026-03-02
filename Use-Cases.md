@@ -144,7 +144,9 @@ p desktop frontend 3
 
 Now when you click **PS**, **cl**, or any action button in the desktop app or system tray, the app switches to the assigned desktop before opening the terminal. This keeps your workspace organized without manual desktop switching.
 
-The desktop app shows a dropdown (—, D1–D4) on each place row for quick assignment. `p list` shows a `[D2]` badge for places with a desktop set.
+The desktop app shows a dropdown (—, D1–D4) on each place row for quick assignment, plus a **→** button to jump to that desktop without launching anything. `p list` shows a `[D2]` badge for places with a desktop set.
+
+Press **Win+Alt+P** from anywhere to open the dashboard — if it's on another virtual desktop, you are switched there automatically.
 
 Requires `VirtualDesktopAccessor.dll` next to `places-app.exe`.
 
