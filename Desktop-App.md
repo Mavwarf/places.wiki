@@ -85,14 +85,15 @@ Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with t
 
 ### Window controls
 
-The header includes **minimize** (−) and **quit** (×) buttons in the top-right corner, next to the theme toggle.
+The header includes **pin** (📌), **minimize** (−), and **quit** (×) buttons in the top-right corner, next to the theme toggle.
 
 | Button | Action |
 |--------|--------|
+| **📌** | Toggle always-on-top — window stays above all other windows |
 | **−** | Minimize the window |
 | **×** | Fully exit the app (same as Shift+close) |
 
-The quit button turns red on hover. You can also close the window normally — it hides to the system tray instead of exiting.
+The pin button turns accent-colored when active; the state is saved in localStorage and restored automatically on restart. The quit button turns red on hover. You can also close the window normally — it hides to the system tray instead of exiting.
 
 ### System Tray
 
