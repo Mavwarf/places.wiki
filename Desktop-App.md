@@ -48,11 +48,11 @@ Each place has buttons to open the directory in different contexts:
 | **★/☆** | Toggle favorite status |
 | **D1–D4** | Assign a virtual desktop |
 | **→** | Switch to the assigned virtual desktop (only shown when a desktop is set) |
-| **PS** | Open PowerShell at that directory |
 | **cl** | Open PowerShell and start Claude Code — tab titled "Claude Code - \<name\>" |
-| **VS** | Open VS Code at that directory |
-| **>_** | Open cmd.exe at that directory |
 | **dir** | Open Windows Explorer at that directory |
+| **VS** | Open VS Code at that directory |
+| **PS** | Open PowerShell at that directory |
+| **>_** | Open cmd.exe at that directory |
 | **+** | Assign a custom action (dropdown of available actions) |
 | *custom* | User-defined action buttons (only on assigned places) |
 
@@ -60,7 +60,7 @@ Buttons only appear for places where the directory exists (except the star toggl
 
 ### Custom actions
 
-Places can have user-defined action buttons beyond the built-in PS/cl/VS/>_/dir buttons. Custom actions are defined globally with `p action add` and then assigned to individual places.
+Places can have user-defined action buttons beyond the built-in cl/dir/VS/PS/>_ buttons. Custom actions are defined globally with `p action add` and then assigned to individual places.
 
 - Custom action buttons appear after the built-in buttons, only on places they're assigned to
 - Click a custom action button to execute its shell command at that place's directory
