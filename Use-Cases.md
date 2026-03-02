@@ -150,6 +150,66 @@ Press **Win+Alt+P** from anywhere to open the dashboard — if it's on another v
 
 Requires `VirtualDesktopAccessor.dll` next to `places-app.exe`.
 
+## Custom tool launchers
+
+Define custom actions for tools beyond the built-in PS/cmd/Claude/Explorer buttons. Actions are defined once globally and then assigned to individual places — buttons only appear on places they're assigned to.
+
+```bash
+# Assign actions to specific places
+p action assign boss-api webstorm
+p action assign boss-api rider
+p action assign notr clion
+p action assign eco-game godot
+```
+
+Actions with complex commands (paths with spaces, GUI apps) are easiest to define by editing `places.json` directly with `p edit`:
+
+```json
+{
+  "actions": {
+    "webstorm": { "label": "WS", "cmd": "start \"\" \"C:\\Program Files\\JetBrains\\WebStorm 2025.2\\bin\\webstorm64.exe\" \"{path}\"" },
+    "rider":    { "label": "JR", "cmd": "start \"\" \"C:\\Program Files\\JetBrains\\Rider\\bin\\rider64.exe\" \"{path}\"" },
+    "clion":    { "label": "CL", "cmd": "start \"\" \"C:\\Program Files\\JetBrains\\CLion 2025.3\\bin\\clion64.exe\" \"{path}\"" },
+    "godot":    { "label": "GD", "cmd": "start \"\" \"C:\\dev\\tools\\godot\\4.6.1\\Godot_v4.6.1-stable_win64.exe\" -e --path \"{path}\"" }
+  }
+}
+```
+
+Tips:
+- Right-click a custom action button in the dashboard to unassign it from that place
+- GUI apps on Windows need `start ""` to launch properly from the background
+- `{path}` expands to the place directory, `{name}` to the place shortcut name
+- Godot needs `-e --path "{path}"` to open the editor directly (skipping the project selector); the place directory must contain a `project.godot` file
+- PowerShell mangles embedded quotes when passing to external programs — use `p edit` for complex commands
+
+## Adding context with notes
+
+Attach descriptions to places so you remember what each project is about:
+
+```bash
+p note api "billing REST API — Go + PostgreSQL"
+p note frontend "React dashboard for admin panel"
+p note infra "Terraform configs for AWS"
+```
+
+Notes appear as subtitles in the desktop app dashboard, making it easy to scan your place list. Click a note in the dashboard to edit it inline.
+
+## Backup and sync across machines
+
+Export your places and actions to a JSON file for backup or to set up a new machine:
+
+```bash
+# On machine A — export
+p export > places-backup.json
+
+# On machine B — import (only adds new places, skips existing)
+p import places-backup.json
+```
+
+The export format matches `places.json`, so you can also just copy the config file directly if you prefer. The import command uses a merge strategy — existing places and actions are never overwritten.
+
+The desktop app has **Export** and **Import** buttons in the sort bar for one-click backup/restore.
+
 ## Pairing with Claude Code
 
 The desktop app has a dedicated **Claude** button that opens PowerShell at a directory and immediately starts `claude`. This is useful when you manage multiple Claude Code sessions across projects — one click to start a new session in the right directory.

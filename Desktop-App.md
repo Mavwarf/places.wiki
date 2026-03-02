@@ -17,6 +17,7 @@ This starts the app from the CLI. Requires `places-app.exe` to be next to `place
 All saved places are displayed as rows with:
 - **Name** — the bookmark shortcut
 - **Path** — full directory path
+- **Note** — optional subtitle below the path (click to edit inline, Enter to save, Escape to cancel; hover over a place without a note to see "add note")
 - **Usage count** — how many times you've visited this place, with relative last-used time (e.g. "5x · 2h ago")
 - **Missing badge** — shown when the directory no longer exists
 
@@ -52,8 +53,23 @@ Each place has buttons to open the directory in different contexts:
 | **VS** | Open VS Code at that directory |
 | **>_** | Open cmd.exe at that directory |
 | **dir** | Open Windows Explorer at that directory |
+| **+** | Assign a custom action (dropdown of available actions) |
+| *custom* | User-defined action buttons (only on assigned places) |
 
 Buttons only appear for places where the directory exists (except the star toggle, desktop selector, and → button, which are always shown).
+
+### Custom actions
+
+Places can have user-defined action buttons beyond the built-in PS/cl/VS/>_/dir buttons. Custom actions are defined globally with `p action add` and then assigned to individual places.
+
+- Custom action buttons appear after the built-in buttons, only on places they're assigned to
+- Click a custom action button to execute its shell command at that place's directory
+- Right-click a custom action button to unassign it from that place
+- Click the **+** button (visible when global actions exist) to assign an action to a place via dropdown
+- The `{path}` placeholder is replaced with the directory, `{name}` with the place's shortcut name
+- Custom actions also appear in the system tray submenu for each place
+
+See **[CLI Reference](CLI-Reference)** for `p action add/rm/list/assign/unassign` commands.
 
 ### Virtual desktop
 
@@ -65,6 +81,15 @@ Each place has a dropdown to assign a virtual desktop (D1–D4). When launching 
 - The **→** button only appears when a desktop is assigned
 - The setting is saved immediately and shared with the CLI
 - Requires `VirtualDesktopAccessor.dll` next to `places-app.exe`
+
+### Import/Export
+
+The sort bar includes **Export** and **Import** buttons for backing up and restoring places:
+
+- **Export** — downloads a `places-export.json` file containing all places and actions
+- **Import** — opens a file picker to select a JSON file; merges into the existing config (skips duplicates); shows a toast with counts of added/skipped places and actions
+
+The export format matches `places.json`, making it trivially round-trippable. You can also use the CLI: `p export > backup.json` / `p import backup.json`.
 
 ### Tags
 
@@ -80,7 +105,7 @@ Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with t
 
 ### Add and remove
 
-- **Add** — use the form at the top to add a new place (name + path + optional tags). Click the **…** button next to the path input to open a native folder picker, or drag a folder from Explorer onto the window to fill in the path.
+- **Add** — use the form at the top to add a new place (name + path + optional tags + optional note). Click the **…** button next to the path input to open a native folder picker, or drag a folder from Explorer onto the window to fill in the path.
 - **Remove** — click the red **✕** button on any row (shows a confirmation prompt)
 
 ### Window controls

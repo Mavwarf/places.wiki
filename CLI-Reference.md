@@ -206,6 +206,108 @@ p autostart on       # Enable autostart
 p autostart off      # Disable autostart
 ```
 
+### `p note <name> [text...]`
+
+Set, view, or clear a note on a place.
+
+```bash
+p note api "billing REST API"   # Set a note
+p note api                      # Print the current note
+p note api --rm                 # Clear the note
+```
+
+- Notes are included in `p list --json` output
+- In the desktop app, notes appear as subtitles below the path — click to edit inline
+
+### `p export`
+
+Export all places and actions as JSON to stdout.
+
+```bash
+p export > backup.json
+```
+
+The output format matches `places.json` — the same structure, making it round-trippable.
+
+### `p import <file>`
+
+Import places and actions from a JSON file. Uses a merge strategy: only adds places and actions that don't already exist.
+
+```bash
+p import backup.json
+Places:  3 added, 2 skipped
+Actions: 1 added, 0 skipped
+```
+
+### `p action add <name> --label <label> --cmd <cmd>`
+
+Define a custom action. The command template supports `{path}` (place directory) and `{name}` (place shortcut name) placeholders.
+
+- `--label` is the short button text shown in the dashboard and tray (e.g. "WS", "JR", "GD")
+- `--cmd` is the shell command to execute (`cmd /c` on Windows, `sh -c` on Unix)
+- Action names follow the same rules as place names (letters, numbers, hyphens, underscores, dots)
+- On Windows, GUI apps need `start ""` to launch properly from the background
+
+For simple commands without spaces in paths, the CLI works:
+
+```bash
+p action add mytest --label "T" --cmd "echo {name} at {path}"
+```
+
+**Important:** PowerShell mangles embedded quotes when passing them to external programs. For commands with quoted paths (e.g. `"C:\Program Files\..."`), edit `places.json` directly with `p edit` instead. The `actions` section uses this format:
+
+```json
+{
+  "actions": {
+    "rider": {
+      "label": "JR",
+      "cmd": "start \"\" \"C:\\Program Files\\JetBrains\\Rider\\bin\\rider64.exe\" \"{path}\""
+    },
+    "webstorm": {
+      "label": "WS",
+      "cmd": "start \"\" \"C:\\Program Files\\JetBrains\\WebStorm 2025.2\\bin\\webstorm64.exe\" \"{path}\""
+    },
+    "godot": {
+      "label": "GD",
+      "cmd": "start \"\" \"C:\\dev\\tools\\godot\\4.6.1\\Godot_v4.6.1-stable_win64.exe\" -e --path \"{path}\""
+    }
+  }
+}
+```
+
+### `p action rm <name>`
+
+Remove a custom action. Also unassigns it from all places.
+
+```bash
+p action rm git
+```
+
+### `p action list`
+
+List all defined actions with their labels and commands. Alias: `p action ls`.
+
+```bash
+p action list
+  git   label=git   cmd=cmd /c start powershell -NoExit -Command "Set-Location '{path}'; git status"
+```
+
+### `p action assign <place> <action>`
+
+Assign a custom action to a place. The action's button will appear on that place in the dashboard and system tray.
+
+```bash
+p action assign api git
+```
+
+### `p action unassign <place> <action>`
+
+Remove a custom action from a place.
+
+```bash
+p action unassign api git
+```
+
 ### `p app`
 
 Launch the desktop app (places dashboard). Requires `places-app.exe` to be next to `places.exe` on PATH.
@@ -266,6 +368,12 @@ Places are stored in `~/.config/places/places.json`:
 
 ```json
 {
+  "actions": {
+    "git": {
+      "label": "git",
+      "cmd": "cmd /c start powershell -NoExit -Command \"Set-Location '{path}'; git status\""
+    }
+  },
   "places": {
     "api": {
       "path": "/home/user/projects/api",
@@ -273,7 +381,9 @@ Places are stored in `~/.config/places/places.json`:
       "use_count": 5,
       "last_used_at": "2026-03-01T14:10:42+01:00",
       "tags": ["backend", "work"],
-      "desktop": 2
+      "desktop": 2,
+      "actions": ["git"],
+      "note": "billing REST API"
     }
   }
 }
