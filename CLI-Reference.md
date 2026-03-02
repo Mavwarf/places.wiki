@@ -47,20 +47,40 @@ Browse all places interactively with arrow keys.
 - Press Enter to cd to the selected place
 - Press Esc or `x` to cancel
 
-### `p list [--json] [--tag <tag>]`
+### `p fav <name>`
+
+Mark a place as favorite.
+
+```bash
+p fav api
+```
+
+### `p unfav <name>`
+
+Unmark a place as favorite.
+
+```bash
+p unfav api
+```
+
+### `p list [--json] [--tag <tag>] [--fav]`
 
 List all saved places with usage stats. Alias: `p ls`.
 
 ```bash
 p list
-  api       ~/projects/api       (added Mar 1, 5 uses, last: Mar 1 14:10) [backend, work]
-  frontend  ~/projects/frontend  (added Mar 1, 2 uses, last: Mar 1 13:50)
+  ★ api       ~/projects/api       (added Mar 1, 5 uses, last: Mar 1 14:10) [backend, work]
+    frontend  ~/projects/frontend  (added Mar 1, 2 uses, last: Mar 1 13:50)
 
+p list --fav         # Show only favorites
 p list --tag work    # Filter by tag
 p list --json        # Machine-readable JSON output
+p list --json --fav  # Favorites as JSON
 p list --json --tag work   # Filtered JSON
 ```
 
+- Favorite places show a ★ marker before the name
+- `--fav` filters to only favorite places
 - Tags are shown as dim badges `[tag1, tag2]` after stats
 - `--tag` filters to only places with that tag
 
@@ -116,6 +136,20 @@ Show a usage summary across all places.
 ```bash
 p stats
 ```
+
+### `p desktop <name> <0-4>`
+
+Set the virtual desktop for a place. When launching a tool (PS, Claude, cmd, VS Code, Explorer) from the desktop app or system tray, the app switches to that desktop first.
+
+```bash
+p desktop api 2       # assign to desktop 2
+p desktop api 0       # clear desktop assignment
+```
+
+- `0` clears the assignment (no desktop switch)
+- `1`–`4` assigns a specific virtual desktop
+- Requires `VirtualDesktopAccessor.dll` next to the executable
+- The `[Dn]` badge appears in `p list` for places with a desktop set
 
 ### `p code <name>`
 
@@ -237,7 +271,8 @@ Places are stored in `~/.config/places/places.json`:
       "added_at": "2026-03-01T13:50:17+01:00",
       "use_count": 5,
       "last_used_at": "2026-03-01T14:10:42+01:00",
-      "tags": ["backend", "work"]
+      "tags": ["backend", "work"],
+      "desktop": 2
     }
   }
 }

@@ -115,6 +115,39 @@ p tags
 
 The desktop app shows a tag filter bar and tag badges on each place — click to filter, click **+** to add, click **×** to remove.
 
+## Marking favorites
+
+When you have many places, mark the ones you use most as favorites for quick filtering:
+
+```bash
+# Mark your most-used places
+p fav api
+p fav frontend
+
+# List only favorites
+p list --fav
+
+# Unmark when no longer needed
+p unfav frontend
+```
+
+The desktop app shows a clickable ★/☆ toggle on each place, and a ★ filter button in the sort bar to show only favorites.
+
+## Virtual desktop workflows
+
+If you use Windows virtual desktops to separate contexts (e.g. desktop 1 for browsing, desktop 2 for backend, desktop 3 for frontend), assign desktops to places:
+
+```bash
+p desktop api 2
+p desktop frontend 3
+```
+
+Now when you click **PS**, **cl**, or any action button in the desktop app or system tray, the app switches to the assigned desktop before opening the terminal. This keeps your workspace organized without manual desktop switching.
+
+The desktop app shows a dropdown (—, D1–D4) on each place row for quick assignment. `p list` shows a `[D2]` badge for places with a desktop set.
+
+Requires `VirtualDesktopAccessor.dll` next to `places-app.exe`.
+
 ## Pairing with Claude Code
 
 The desktop app has a dedicated **Claude** button that opens PowerShell at a directory and immediately starts `claude`. This is useful when you manage multiple Claude Code sessions across projects — one click to start a new session in the right directory.

@@ -28,18 +28,37 @@ The sort bar at the top lets you order places by:
 - **Last used** — most recently visited first (default)
 - **Added** — most recently added first
 
+### Favorites
+
+Each place has a clickable star icon (★/☆) to toggle its favorite status. A ★ filter button in the sort bar lets you show only favorite places.
+
+- Click the ☆ to mark a place as favorite (turns ★ yellow)
+- Click the ★ to unfavorite
+- Click the ★ button in the sort bar to filter to favorites only; click again to show all
+
 ### Action buttons
 
 Each place has buttons to open the directory in different contexts:
 
 | Button | Action |
 |--------|--------|
+| **★/☆** | Toggle favorite status |
 | **PS** | Open PowerShell at that directory |
-| **Claude** | Open PowerShell and start Claude Code (`claude`) |
-| **cmd** | Open cmd.exe at that directory |
+| **cl** | Open PowerShell and start Claude Code (`claude`) |
+| **VS** | Open VS Code at that directory |
+| **>_** | Open cmd.exe at that directory |
 | **dir** | Open Windows Explorer at that directory |
 
-Buttons only appear for places where the directory exists.
+Buttons only appear for places where the directory exists (except the star toggle and desktop selector, which are always shown).
+
+### Virtual desktop
+
+Each place has a dropdown to assign a virtual desktop (D1–D4). When launching any tool (PS, Claude, cmd, VS Code, Explorer) from the dashboard or system tray, the app switches to that desktop first.
+
+- Select **—** to clear the assignment (stays on current desktop)
+- Select **D1**–**D4** to assign a specific desktop
+- The setting is saved immediately and shared with the CLI
+- Requires `VirtualDesktopAccessor.dll` next to `places-app.exe`
 
 ### Tags
 
