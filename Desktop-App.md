@@ -15,11 +15,12 @@ This starts the app from the CLI. Requires `places-app.exe` to be next to `place
 ### Place list
 
 All saved places are displayed as rows with:
-- **Name** — the bookmark shortcut
-- **Path** — full directory path
+- **Name** — the bookmark shortcut (click to rename inline, Enter to save, Escape to cancel)
+- **Path** — full directory path (click to edit inline; must be a valid existing directory)
 - **Note** — optional subtitle below the path (click to edit inline, Enter to save, Escape to cancel; hover over a place without a note to see "add note")
-- **Usage count** — how many times you've visited this place, with relative last-used time (e.g. "5x · 2h ago")
+- **Usage count** — how many times you've visited this place, with relative last-used time (e.g. "5x" / "2h ago" on two lines)
 - **Missing badge** — shown when the directory no longer exists
+- **Git status** — click the subtle **git** button (next to the path) to fetch the current branch and clean/dirty status; shown as a colored badge (green ✓ for clean, yellow ● for dirty, red for errors like non-git directories). Results are cached client-side and persist across auto-refreshes until page reload.
 
 ### Sorting
 
