@@ -102,6 +102,14 @@ The app lives in the system tray. Closing the window hides it to the tray instea
 | **Refresh** | Reload places from `places.json` |
 | **Quit** | Fully exit the app |
 
+### Global hotkey
+
+Press **Win+Alt+P** from anywhere to open the places dashboard. If the window is hidden in the system tray it reappears; if the dashboard is on a different virtual desktop, you are switched to that desktop first.
+
+- Works system-wide, even when the dashboard is not focused
+- Requires `VirtualDesktopAccessor.dll` for desktop switching (without it, the dashboard still shows but won't switch desktops)
+- If another app has already registered Win+Alt+P, the hotkey silently fails and the app continues without it
+
 ### Color themes
 
 Click the theme toggle button in the top-right corner to cycle through 6 color schemes:
