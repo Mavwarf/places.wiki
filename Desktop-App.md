@@ -80,7 +80,7 @@ Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with t
 
 ### Add and remove
 
-- **Add** — use the form at the top to add a new place (name + path + optional tags). Click the **…** button next to the path input to open a native folder picker instead of typing the path manually.
+- **Add** — use the form at the top to add a new place (name + path + optional tags). Click the **…** button next to the path input to open a native folder picker, or drag a folder from Explorer onto the window to fill in the path.
 - **Remove** — click the red **✕** button on any row (shows a confirmation prompt)
 
 ### Window controls
