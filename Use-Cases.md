@@ -216,3 +216,127 @@ The desktop app has **Export** and **Import** buttons in the sort bar for one-cl
 The desktop app has a dedicated **cl** button that continues the last Claude Code session at a directory (`claude --continue`). Shift+click starts a fresh session instead. Tab titles distinguish them: "Claude Code - \<name\> - cont" vs "Claude Code - \<name\> - fresh".
 
 This is useful when you manage multiple Claude Code sessions across projects — one click to resume where you left off.
+
+## Dashboard: inline editing
+
+The dashboard lets you edit place names, paths, and notes directly without leaving the app:
+
+- **Rename** — click a place name to turn it into an input field. Type the new name and press **Enter** to save, or **Escape** to cancel. Clicking outside the input also saves. The name updates instantly in the list.
+- **Edit path** — click a path to edit it inline. This is useful when a project moves to a different directory — update the path without removing and re-adding the place.
+- **Edit note** — click an existing note to modify it. If a place has no note, hover over the note area to see an "add note" prompt, then click to create one. Notes appear as subtitles below the path and are truncated with ellipsis when too long.
+
+Auto-refresh (every 3 seconds) is paused while any inline input is active, so your edits are never interrupted.
+
+## Dashboard: sorting strategies
+
+Different sort modes suit different workflows:
+
+- **Last used** (default) — your active projects float to the top. Best for daily work where you cycle between the same few projects.
+- **Most used** — your most-visited places stay at the top regardless of when you last visited. Good for seeing which projects dominate your workflow.
+- **Frecency** — combines frequency and recency with a ~1 week half-life. Frequently used places that you also used recently rank highest, while old favorites gradually decay. Best for power users who want "smart" ordering without manual curation.
+- **Name** — alphabetical. Useful when you know the name and want to scan visually.
+- **Added** — newest places on top. Useful right after adding several new projects.
+
+When places have equal sort values (e.g. never-used places sorted by "last used"), they are sorted alphabetically by name as a stable tiebreaker — no shuffling on auto-refresh.
+
+## Dashboard: filter combinations
+
+The filter bar between the sort bar and the place list lets you combine multiple filters to narrow down what you see:
+
+- **Tag chips** — click one or more tags to show only places matching **any** of the active tags (OR logic). For example, activating both "work" and "personal" shows places tagged with either.
+- **★ chip** — show only favorites. Combines with tags via AND — activating ★ and "work" shows only favorite places that are also tagged "work".
+- **Git dirty chip** — show only places where git status has been fetched and the working directory has uncommitted changes. Combines with other filters via AND.
+- **Clear** — appears when any filter is active. Resets all filters back to showing everything.
+
+Example workflow: click ★ to see your favorites, then click "work" to narrow to just work favorites, then click "Git dirty" to find which of those have uncommitted changes.
+
+## Dashboard: git status workflow
+
+Git status helps you track which projects have uncommitted changes without leaving the dashboard:
+
+1. **Auto-fetch on startup** — when the dashboard opens, git status is fetched for all places in parallel. Badges appear within seconds: green ✓ (clean), yellow ● (dirty), red (error, e.g. not a git repo).
+2. **Filter to dirty** — click the **Git dirty** chip in the filter bar to show only places with uncommitted changes. This gives you a quick "what needs attention?" view.
+3. **Fix issues** — click **PS** or **cl** on a dirty place to open a terminal there and commit your changes.
+4. **Refresh** — click the **Update git** button in the filter bar to re-fetch all visible places, or click the **git** button on a single place to refresh just that one.
+
+Results are cached client-side and persist across auto-refreshes. A full page reload re-fetches everything.
+
+## Dashboard: drag-and-drop
+
+Instead of typing a path when adding a new place, drag a folder from Windows Explorer directly onto the dashboard window. The path input in the add form fills in automatically. Then type a name and click **Add**.
+
+This is especially useful for deeply nested directories where typing the full path would be tedious.
+
+## Dashboard: screenshot mode
+
+Press **S** (when not focused on an input) to toggle screenshot mode. A yellow **"screenshot"** badge appears in the header.
+
+- **All places** — names are replaced with fantasy names (aurora, nebula, cascade, etc.)
+- **Work-tagged places** — directory paths are also anonymized (keeps the `C:\dev\repos\` prefix, replaces the rest)
+- **Non-work places** — paths shown as-is
+- **Notes** — work-tagged place notes are replaced with fake descriptions
+
+Mappings are stored in localStorage, so the same real name always maps to the same fake name across reloads. This is useful when sharing screenshots of the dashboard without exposing real project names.
+
+## Dashboard: always-on-top
+
+Click the **pin** button (📌) in the header to keep the dashboard above all other windows. This is useful when you want the dashboard visible alongside your editor or terminal — click an action button without switching windows.
+
+The pin state persists in localStorage, so the dashboard stays pinned across restarts.
+
+## Dashboard: system tray and background availability
+
+The desktop app runs in the system tray. Closing the window hides it instead of exiting — the app stays running for instant access.
+
+- **Double-click** the tray icon to reopen the dashboard
+- **Right-click** (or left-click) for a context menu with each saved place as a submenu — launch PowerShell, Claude, cmd, or Explorer directly from the tray without opening the dashboard
+- **Refresh** reloads places from config if you changed `places.json` externally
+- **Quit** fully exits the app
+
+This means you can close the dashboard to save screen space and still have one-click access to all your places from the tray.
+
+## Dashboard: themes
+
+Click the theme toggle button (top-right corner) to cycle through 6 color schemes: Dark (Tokyo Night, default), Light, Nord, Dracula, Solarized, and Gruvbox. Your choice is saved in localStorage.
+
+All UI elements (backgrounds, text, borders, badges, buttons) adapt to the selected theme via CSS variables — no hard-coded colors.
+
+## Dashboard: import/export from the UI
+
+The sort bar includes **Export** and **Import** buttons:
+
+- **Export** — downloads a `places-export.json` file containing all places and custom actions. The format matches `places.json`, so it can be directly used as a config file on another machine.
+- **Import** — opens a file picker. The selected JSON file is merged into the existing config: new places and actions are added, existing ones are skipped. A toast shows the counts (e.g. "3 places added, 2 skipped").
+
+This makes it easy to set up a new machine or share your places with someone — no CLI needed.
+
+## Dashboard: per-place action hiding
+
+Not every place needs every built-in button. Right-click any built-in action button (cl, dir, VS, PS, >_) to hide it from that place. For example, you might hide the **VS** button on a Go project where you use a JetBrains IDE instead.
+
+To re-show a hidden button, click the **⋯** menu — hidden actions appear unchecked and can be toggled back on. Hidden defaults are stored per place in `places.json` and persist across restarts.
+
+## Scripting with places
+
+The CLI is designed for scriptability:
+
+```bash
+# Check if a place exists before acting on it
+p exists api && echo "api is bookmarked"
+
+# Get the path for a place (for use in scripts)
+places go api    # prints the path to stdout
+
+# Get the current place name
+places where     # prints name if cwd is bookmarked
+
+# Machine-readable output
+p list --json                  # all places as JSON
+p list --json --fav            # filtered
+p list --json --tag work       # filtered by tag
+
+# Clean up stale bookmarks
+p prune          # removes places where the directory no longer exists
+```
+
+Stdout is reserved for machine-readable output (`go` and `select` print only paths), while interactive UI goes to stderr. This separation is what makes the `p()` shell wrapper work.

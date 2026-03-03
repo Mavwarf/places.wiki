@@ -18,11 +18,13 @@ All saved places are displayed as rows with aligned columns:
 
 | Column | Width | Contents |
 |--------|-------|----------|
-| **Name** | 120px fixed | Bookmark shortcut (click to rename inline; long names truncated with ellipsis) |
-| **Path / Note** | flexible | Path on line 1 (click to edit inline), note on line 2 (truncated with ellipsis; hover to add). Missing badge shown inline when directory doesn't exist |
+| **Name** | 120px fixed | Bookmark shortcut (click to rename inline; long names truncated with ellipsis). Click → input appears → type new name → **Enter** saves, **Escape** cancels, clicking outside saves |
+| **Path / Note** | flexible | Path on line 1 (click to edit inline, same Enter/Escape/blur behavior as name). Note on line 2 (truncated with ellipsis; hover over empty area to see "add note" prompt; click to edit). Missing badge shown inline when directory doesn't exist |
 | **Stats** | 70px fixed | Usage count + relative last-used time (e.g. "5x" / "2h ago") |
 | **Git + Tags** | 240px fixed | Git status badge + refresh button on row 1, tag badges + add-tag button on row 2 |
 | **Actions** | 260px fixed | Custom + built-in action buttons, right-aligned with wrapping |
+
+Auto-refresh (every 3 seconds) is paused while any inline input, dropdown, or select is active, so edits are never interrupted.
 
 **Git status** — on startup, git status is automatically fetched for all places in parallel. The colored badge appears to the left of the **git** button (green ✓ for clean, yellow ● for dirty, red for errors like non-git directories). Click the **git** button to refresh a single place. Results are cached client-side and persist across auto-refreshes until page reload. The bulk **Update git** button in the filter bar refreshes all currently visible (filtered) places.
 
