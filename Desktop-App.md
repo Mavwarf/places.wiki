@@ -24,7 +24,7 @@ All saved places are displayed as rows with aligned columns:
 | **Git + Tags** | 240px fixed | Git status badge + refresh button on row 1, tag badges + add-tag button on row 2 |
 | **Actions** | 260px fixed | Custom + built-in action buttons, right-aligned with wrapping |
 
-**Git status** — click the **git** button to fetch the current branch and clean/dirty status; the colored badge appears to the left of the button (green ✓ for clean, yellow ● for dirty, red for errors like non-git directories). Unchecked places show a dim "no status" hint. Results are cached client-side and persist across auto-refreshes until page reload. The bulk "Update git" button in the filter bar only fetches for currently visible (filtered) places.
+**Git status** — on startup, git status is automatically fetched for all places in parallel. The colored badge appears to the left of the **git** button (green ✓ for clean, yellow ● for dirty, red for errors like non-git directories). Click the **git** button to refresh a single place. Results are cached client-side and persist across auto-refreshes until page reload. The bulk **Update git** button in the filter bar refreshes all currently visible (filtered) places.
 
 ### Sorting
 
@@ -105,7 +105,7 @@ Places can be organized with tags. The app provides full tag management:
 - **Tag badges** — each place shows its tags as accent-colored chips
 - **Remove tag** — click the **×** on a tag badge to remove it
 - **Add tag** — click the **+** button on a place to add a tag via prompt
-- **Filter bar** — a row of chips appears between the sort bar and the place list. The ★ chip filters to favorites; tag chips are toggleable (click to activate, click again to deactivate). Multiple tags can be active simultaneously — places matching **any** active tag are shown. A **Clear** button appears when any filter is active and resets all filters. The bulk **Update git** button on the right fetches git status for all currently visible places.
+- **Filter bar** — a row of chips appears between the sort bar and the place list. The ★ chip filters to favorites; tag chips are toggleable (click to activate, click again to deactivate); the **Git dirty** chip shows only places with uncommitted changes. Multiple tags can be active simultaneously — places matching **any** active tag are shown. A **Clear** button appears when any filter is active and resets all filters. The bulk **Update git** button on the right refreshes git status for all currently visible places.
 - **Tags on add** — the add form includes a comma-separated tags input field
 
 Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with the CLI (same `places.json`).
@@ -190,7 +190,7 @@ Mappings are stored in localStorage so the same real name always maps to the sam
 
 ### Status bar
 
-A fixed bar at the bottom of the window shows author/GitHub links on the left and the build version (e.g. "v0.3.3") on the right. Always visible regardless of scroll position. Links open in the system default browser instead of navigating inside the app window.
+A fixed bar at the bottom of the window shows author/GitHub links on the left, a place count in the center (e.g. "5 / 12 places" when filtered, or "12 places" when unfiltered), and the build version (e.g. "v0.3.3") on the right. Always visible regardless of scroll position. Links open in the system default browser instead of navigating inside the app window.
 
 ### Shared config
 
