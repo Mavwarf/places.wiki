@@ -20,7 +20,7 @@ All saved places are displayed as rows with:
 - **Note** — optional subtitle below the path (click to edit inline, Enter to save, Escape to cancel; hover over a place without a note to see "add note")
 - **Usage count** — how many times you've visited this place, with relative last-used time (e.g. "5x" / "2h ago" on two lines)
 - **Missing badge** — shown when the directory no longer exists
-- **Git status** — click the subtle **git** button (next to the path) to fetch the current branch and clean/dirty status; shown as a colored badge (green ✓ for clean, yellow ● for dirty, red for errors like non-git directories). Results are cached client-side and persist across auto-refreshes until page reload.
+- **Git status** — click the **git** button (next to the path) to fetch the current branch and clean/dirty status; shown as a colored badge (green ✓ for clean, yellow ● for dirty, red for errors like non-git directories). Unchecked places show a dim "no status" hint. Results are cached client-side and persist across auto-refreshes until page reload. The bulk "Update git" button in the filter bar only fetches for currently visible (filtered) places.
 
 ### Sorting
 
@@ -35,11 +35,12 @@ When places have equal sort values (e.g. never-used places sorted by "last used"
 
 ### Favorites
 
-Each place has a clickable star icon (★/☆) to toggle its favorite status. A ★ filter button in the sort bar lets you show only favorite places.
+Each place has a clickable star icon (★/☆) to toggle its favorite status. The ★ chip in the filter bar lets you show only favorite places.
 
 - Click the ☆ to mark a place as favorite (turns ★ yellow)
 - Click the ★ to unfavorite
-- Click the ★ button in the sort bar to filter to favorites only; click again to show all
+- Click the ★ chip in the filter bar to filter to favorites only; click again to show all
+- The ★ filter combines with tag filters (AND) — show favorites that also match selected tags
 
 ### Action buttons
 
@@ -100,7 +101,7 @@ Places can be organized with tags. The app provides full tag management:
 - **Tag badges** — each place shows its tags as accent-colored chips
 - **Remove tag** — click the **×** on a tag badge to remove it
 - **Add tag** — click the **+** button on a place to add a tag via prompt
-- **Filter bar** — when tags exist, a row of tag chips appears between the sort bar and the place list. Click a tag to filter, click **All** to reset.
+- **Filter bar** — a row of chips appears between the sort bar and the place list. The ★ chip filters to favorites; tag chips are toggleable (click to activate, click again to deactivate). Multiple tags can be active simultaneously — places matching **any** active tag are shown. A **Clear** button appears when any filter is active and resets all filters. The bulk **Update git** button on the right fetches git status for all currently visible places.
 - **Tags on add** — the add form includes a comma-separated tags input field
 
 Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with the CLI (same `places.json`).
