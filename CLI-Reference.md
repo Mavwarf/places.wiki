@@ -217,7 +217,7 @@ p note api --rm                 # Clear the note
 ```
 
 - Notes are included in `p list --json` output
-- In the desktop app, notes appear as subtitles below the path — click to edit inline
+- In the desktop app, notes appear as subtitles below the path (truncated with ellipsis when too long) — click to edit inline
 
 ### `p export`
 

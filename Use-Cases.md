@@ -193,7 +193,7 @@ p note frontend "React dashboard for admin panel"
 p note infra "Terraform configs for AWS"
 ```
 
-Notes appear as subtitles in the desktop app dashboard, making it easy to scan your place list. Click a note in the dashboard to edit it inline.
+Notes appear as subtitles below the path in the desktop app dashboard (truncated with ellipsis when too long), making it easy to scan your place list. Click a note in the dashboard to edit it inline.
 
 ## Backup and sync across machines
 

@@ -14,13 +14,17 @@ This starts the app from the CLI. Requires `places-app.exe` to be next to `place
 
 ### Place list
 
-All saved places are displayed as rows with:
-- **Name** — the bookmark shortcut (click to rename inline, Enter to save, Escape to cancel)
-- **Path** — full directory path (click to edit inline; must be a valid existing directory)
-- **Note** — optional subtitle below the path (click to edit inline, Enter to save, Escape to cancel; hover over a place without a note to see "add note")
-- **Usage count** — how many times you've visited this place, with relative last-used time (e.g. "5x" / "2h ago" on two lines)
-- **Missing badge** — shown when the directory no longer exists
-- **Git status** — click the **git** button (next to the path) to fetch the current branch and clean/dirty status; shown as a colored badge (green ✓ for clean, yellow ● for dirty, red for errors like non-git directories). Unchecked places show a dim "no status" hint. Results are cached client-side and persist across auto-refreshes until page reload. The bulk "Update git" button in the filter bar only fetches for currently visible (filtered) places.
+All saved places are displayed as rows with aligned columns:
+
+| Column | Width | Contents |
+|--------|-------|----------|
+| **Name** | 120px fixed | Bookmark shortcut (click to rename inline; long names truncated with ellipsis) |
+| **Path / Note** | flexible | Path on line 1 (click to edit inline), note on line 2 (truncated with ellipsis; hover to add). Missing badge shown inline when directory doesn't exist |
+| **Stats** | 70px fixed | Usage count + relative last-used time (e.g. "5x" / "2h ago") |
+| **Git + Tags** | 240px fixed | Git status badge + refresh button on row 1, tag badges + add-tag button on row 2 |
+| **Actions** | 260px fixed | Custom + built-in action buttons, right-aligned with wrapping |
+
+**Git status** — click the **git** button to fetch the current branch and clean/dirty status; the colored badge appears to the left of the button (green ✓ for clean, yellow ● for dirty, red for errors like non-git directories). Unchecked places show a dim "no status" hint. Results are cached client-side and persist across auto-refreshes until page reload. The bulk "Update git" button in the filter bar only fetches for currently visible (filtered) places.
 
 ### Sorting
 
@@ -133,7 +137,7 @@ The header includes **pin** (📌), **minimize** (−), and **quit** (×) button
 
 The pin button turns accent-colored when active; the state is saved in localStorage and restored automatically on restart. The quit button turns red on hover. You can also close the window normally — it hides to the system tray instead of exiting.
 
-The window remembers its position and size between sessions (saved to `~/.config/places/window.json`). On first launch it uses the default 900×600 size.
+The window remembers its position and size between sessions (saved to `~/.config/places/window.json`). On first launch it uses the default 1100×600 size. The minimum width is 1000px to ensure all columns display correctly.
 
 ### System Tray
 
