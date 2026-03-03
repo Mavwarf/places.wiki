@@ -188,9 +188,9 @@ Press **S** (when not focused on an input field) to toggle screenshot mode. A ye
 
 Mappings are stored in localStorage so the same real name always maps to the same fake name. Press **S** again to toggle off.
 
-### External links
+### Status bar
 
-Links in the dashboard footer (author website, GitHub repo) open in the system default browser instead of navigating inside the app window.
+A fixed bar at the bottom of the window shows author/GitHub links on the left and the build version (e.g. "v0.3.3") on the right. Always visible regardless of scroll position. Links open in the system default browser instead of navigating inside the app window.
 
 ### Shared config
 
@@ -210,10 +210,10 @@ This approach keeps the frontend simple (vanilla HTML/CSS/JS, no framework) whil
 
 ```bash
 cd cmd/places-app
-go build -tags production -o places-app.exe .
+go build -tags production -ldflags "-X main.version=$(git describe --tags --always)" -o places-app.exe .
 ```
 
-**Important:** The `-tags production` flag is required. Without it, Wails shows an error dialog instead of launching.
+**Important:** The `-tags production` flag is required. Without it, Wails shows an error dialog instead of launching. The `-ldflags` flag injects the version string shown in the status bar; without it, the version displays as "dev".
 
 ## Configuration
 
