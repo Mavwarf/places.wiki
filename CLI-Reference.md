@@ -383,7 +383,8 @@ Places are stored in `~/.config/places/places.json`:
       "tags": ["backend", "work"],
       "desktop": 2,
       "actions": ["git"],
-      "note": "billing REST API"
+      "note": "billing REST API",
+      "hidden_defaults": ["cmd"]
     }
   }
 }

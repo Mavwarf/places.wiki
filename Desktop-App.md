@@ -56,19 +56,19 @@ Each place has buttons to open the directory in different contexts:
 | **VS** | Open VS Code at that directory |
 | **PS** | Open PowerShell at that directory |
 | **>_** | Open cmd.exe at that directory |
-| **+** | Assign a custom action (dropdown of available actions) |
 | *custom* | User-defined action buttons (only on assigned places) |
+| **⋯** | Place menu — toggle built-in/custom action visibility, remove place |
 
-Buttons only appear for places where the directory exists (except the star toggle, desktop selector, and → button, which are always shown).
+Built-in action buttons (cl, dir, VS, PS, >_) only appear for places where the directory exists and the action is not hidden. Right-click any built-in action button to hide it from that place. The star toggle, desktop selector, → button, and ⋯ menu are always shown.
 
 ### Custom actions
 
 Places can have user-defined action buttons beyond the built-in cl/dir/VS/PS/>_ buttons. Custom actions are defined globally with `p action add` and then assigned to individual places.
 
-- Custom action buttons appear after the built-in buttons, only on places they're assigned to
+- Custom action buttons appear before the built-in buttons, only on places they're assigned to
 - Click a custom action button to execute its shell command at that place's directory
 - Right-click a custom action button to unassign it from that place
-- Click the **+** button (visible when global actions exist) to assign an action to a place via dropdown
+- Click the **⋯** menu to assign or unassign custom actions (checkmarked items are assigned)
 - The `{path}` placeholder is replaced with the directory, `{name}` with the place's shortcut name
 - Custom actions also appear in the system tray submenu for each place
 
@@ -109,7 +109,17 @@ Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with t
 ### Add and remove
 
 - **Add** — use the form at the top to add a new place (name + path + optional tags + optional note). Click the **…** button next to the path input to open a native folder picker, or drag a folder from Explorer onto the window to fill in the path.
-- **Remove** — click the red **✕** button on any row (shows a confirmation prompt)
+- **Remove** — click **⋯** → **Remove place** on any row (shows a confirmation prompt)
+
+### Place menu (⋯)
+
+Each place has a **⋯** button that opens a menu combining several management actions:
+
+- **Built-in action toggles** — checkmarked actions (cl, dir, VS, PS, >_) are visible; click to toggle visibility. You can also right-click a built-in action button directly to hide it.
+- **Custom action toggles** — shown in cyan; checkmarked actions are assigned to this place, click to assign or unassign
+- **Remove place** — shown in red at the bottom; opens a confirmation prompt
+
+Hidden defaults are stored per place in `places.json` (`hidden_defaults` field) and persist across restarts. Tray menu actions are not affected — they always show all options.
 
 ### Window controls
 

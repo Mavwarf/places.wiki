@@ -176,7 +176,8 @@ Actions with complex commands (paths with spaces, GUI apps) are easiest to defin
 ```
 
 Tips:
-- Right-click a custom action button in the dashboard to unassign it from that place
+- Use the **⋯** menu to assign/unassign custom actions, or right-click a custom action button to unassign it
+- Right-click any built-in action button (cl, dir, VS, PS, >_) to hide it from that place; re-show via the **⋯** menu
 - GUI apps on Windows need `start ""` to launch properly from the background
 - `{path}` expands to the place directory, `{name}` to the place shortcut name
 - Godot needs `-e --path "{path}"` to open the editor directly (skipping the project selector); the place directory must contain a `project.godot` file
