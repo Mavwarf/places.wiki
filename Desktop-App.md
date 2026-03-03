@@ -51,7 +51,7 @@ Each place has buttons to open the directory in different contexts:
 | **★/☆** | Toggle favorite status |
 | **D1–D4** | Assign a virtual desktop |
 | **→** | Switch to the assigned virtual desktop (only shown when a desktop is set) |
-| **cl** | Open PowerShell and start Claude Code — tab titled "Claude Code - \<name\>" |
+| **cl** | Continue last Claude Code session (Shift+click for fresh session) — tab titled "… - cont" or "… - fresh" |
 | **dir** | Open Windows Explorer at that directory |
 | **VS** | Open VS Code at that directory |
 | **PS** | Open PowerShell at that directory |
@@ -59,7 +59,7 @@ Each place has buttons to open the directory in different contexts:
 | *custom* | User-defined action buttons (only on assigned places) |
 | **⋯** | Place menu — toggle built-in/custom action visibility, remove place |
 
-Built-in action buttons (cl, dir, VS, PS, >_) only appear for places where the directory exists and the action is not hidden. Right-click any built-in action button to hide it from that place. The star toggle, desktop selector, → button, and ⋯ menu are always shown.
+Built-in action buttons (cl, dir, VS, PS, >_) only appear for places where the directory exists and the action is not hidden. Right-click any built-in action button to hide it from that place. The star toggle, desktop selector, → button, and ⋯ menu are always shown. Clicking any action button shows a toast notification confirming the launch.
 
 ### Custom actions
 

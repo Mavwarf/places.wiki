@@ -213,4 +213,6 @@ The desktop app has **Export** and **Import** buttons in the sort bar for one-cl
 
 ## Pairing with Claude Code
 
-The desktop app has a dedicated **Claude** button that opens PowerShell at a directory and immediately starts `claude`. This is useful when you manage multiple Claude Code sessions across projects — one click to start a new session in the right directory.
+The desktop app has a dedicated **cl** button that continues the last Claude Code session at a directory (`claude --continue`). Shift+click starts a fresh session instead. Tab titles distinguish them: "Claude Code - \<name\> - cont" vs "Claude Code - \<name\> - fresh".
+
+This is useful when you manage multiple Claude Code sessions across projects — one click to resume where you left off.
