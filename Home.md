@@ -42,7 +42,7 @@ p
 - **Action buttons** — open PowerShell, Claude Code, cmd, VS Code, or Explorer at any saved directory
 - **Custom actions** — user-defined buttons per place (e.g. JetBrains IDEs, Godot)
 - **Sorting** — by name, most used, last used, date added, or frecency
-- **Filtering** — toggle tag chips, ★ favorites filter, Git dirty filter, and Clear button
+- **Filtering** — tag chips (left-click include, right-click exclude), ★ favorites, Git dirty, text search, and Clear button
 - **Git status** — auto-fetches on startup; green/yellow/red badges per place
 - **Inline editing** — click a name, path, or note to edit it directly
 - **Notes** — text descriptions shown as subtitles below the path

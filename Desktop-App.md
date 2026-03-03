@@ -107,7 +107,7 @@ Places can be organized with tags. The app provides full tag management:
 - **Tag badges** — each place shows its tags as accent-colored chips
 - **Remove tag** — click the **×** on a tag badge to remove it
 - **Add tag** — click the **+** button on a place to add a tag via prompt
-- **Filter bar** — a row of chips appears between the sort bar and the place list. The ★ chip filters to favorites; tag chips are toggleable (click to activate, click again to deactivate); the **Git dirty** chip shows only places with uncommitted changes. Multiple tags can be active simultaneously — places matching **any** active tag are shown. A **Clear** button appears when any filter is active and resets all filters. The bulk **Update git** button on the right refreshes git status for all currently visible places.
+- **Filter bar** — a row of chips appears between the sort bar and the place list. The ★ chip filters to favorites; tag chips are toggleable (left-click to include, right-click to exclude — excluded tags show red with strikethrough); the **Git dirty** chip shows only places with uncommitted changes. A **text filter** input lets you search by name, path, or note (case-insensitive). Multiple tags can be active simultaneously — places matching **any** active tag are shown. A **Clear** button appears when any filter is active and resets all filters (including the text input). The bulk **Update git** button on the right refreshes git status for all currently visible places.
 - **Tags on add** — the add form includes a comma-separated tags input field
 
 Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with the CLI (same `places.json`).
@@ -192,7 +192,7 @@ Mappings are stored in localStorage so the same real name always maps to the sam
 
 ### Status bar
 
-A fixed bar at the bottom of the window shows author/GitHub links on the left, a place count in the center (e.g. "5 / 12 places" when filtered, or "12 places" when unfiltered), and the build version (e.g. "v0.3.3") on the right. Always visible regardless of scroll position. Links open in the system default browser instead of navigating inside the app window.
+A fixed bar at the bottom of the window shows author/GitHub/Wiki links on the left, a place count in the center (e.g. "5 / 12 places" when filtered, or "12 places" when unfiltered), and the build version (e.g. "v0.3.4") on the right. Always visible regardless of scroll position. Links open in the system default browser instead of navigating inside the app window.
 
 ### Shared config
 

@@ -243,12 +243,13 @@ When places have equal sort values (e.g. never-used places sorted by "last used"
 
 The filter bar between the sort bar and the place list lets you combine multiple filters to narrow down what you see:
 
-- **Tag chips** — click one or more tags to show only places matching **any** of the active tags (OR logic). For example, activating both "work" and "personal" shows places tagged with either.
+- **Tag chips** — left-click one or more tags to show only places matching **any** of the active tags (OR logic). For example, activating both "work" and "personal" shows places tagged with either. Right-click a tag to **exclude** it instead — places with that tag are hidden (shown in red with strikethrough). A tag can only be in one state: inactive, included, or excluded.
 - **★ chip** — show only favorites. Combines with tags via AND — activating ★ and "work" shows only favorite places that are also tagged "work".
 - **Git dirty chip** — show only places where git status has been fetched and the working directory has uncommitted changes. Combines with other filters via AND.
-- **Clear** — appears when any filter is active. Resets all filters back to showing everything.
+- **Text filter** — type in the search input to filter places by name, path, or note (case-insensitive substring match). Combines with all other filters via AND.
+- **Clear** — appears when any filter is active. Resets all filters (including the text input) back to showing everything.
 
-Example workflow: click ★ to see your favorites, then click "work" to narrow to just work favorites, then click "Git dirty" to find which of those have uncommitted changes.
+Example workflow: click ★ to see your favorites, then click "work" to narrow to just work favorites, then click "Git dirty" to find which of those have uncommitted changes. Or type "api" in the text filter to quickly find all API-related places.
 
 ## Dashboard: git status workflow
 
