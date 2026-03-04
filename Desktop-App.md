@@ -112,9 +112,13 @@ Places can be organized with tags. The app provides full tag management:
 
 Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with the CLI (same `places.json`).
 
+### Sticky header
+
+The header section (title bar, sort bar, filter bar) stays fixed at the top of the window while the place list scrolls independently underneath. A full-width border separates the header from the scrollable area, matching the status bar border at the bottom.
+
 ### Add and remove
 
-- **Add** — use the form at the top to add a new place (name + path + optional tags + optional note). Click the **…** button next to the path input to open a native folder picker, or drag a folder from Explorer onto the window to fill in the path.
+- **Add** — click the **+** button in the header row to expand the add form. Fill in name, path, optional tags, and optional note. Click the **…** button next to the path input to open a native folder picker, or drag a folder from Explorer onto the window to fill in the path. The form auto-collapses after a successful add.
 - **Remove** — click **⋯** → **Remove place** on any row (shows a confirmation prompt)
 
 ### Place menu (⋯)
@@ -129,7 +133,7 @@ Hidden defaults are stored per place in `places.json` (`hidden_defaults` field) 
 
 ### Window controls
 
-The header includes **pin** (📌), **minimize** (−), and **quit** (×) buttons in the top-right corner, next to the theme toggle.
+The header includes a **+** button (expand/collapse add form), theme toggle, **pin** (📌), **minimize** (−), and **quit** (×) buttons in the top-right corner.
 
 | Button | Action |
 |--------|--------|
@@ -212,7 +216,7 @@ This approach keeps the frontend simple (vanilla HTML/CSS/JS, no framework) whil
 
 ```bash
 cd cmd/places-app
-go build -tags production -ldflags "-X main.version=$(git describe --tags --always)" -o places-app.exe .
+go build -tags production -ldflags "-X main.version=$(git describe --tags --always) -H windowsgui" -o places-app.exe .
 ```
 
 **Important:** The `-tags production` flag is required. Without it, Wails shows an error dialog instead of launching. The `-ldflags` flag injects the version string shown in the status bar; without it, the version displays as "dev".

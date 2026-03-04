@@ -264,7 +264,7 @@ Results are cached client-side and persist across auto-refreshes. A full page re
 
 ## Dashboard: drag-and-drop
 
-Instead of typing a path when adding a new place, drag a folder from Windows Explorer directly onto the dashboard window. The path input in the add form fills in automatically. Then type a name and click **Add**.
+Instead of typing a path when adding a new place, click the **+** button in the header to expand the add form, then drag a folder from Windows Explorer directly onto the dashboard window. The path input fills in automatically. Type a name and click **Add** — the form auto-collapses after adding.
 
 This is especially useful for deeply nested directories where typing the full path would be tedious.
 
