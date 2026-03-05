@@ -12,7 +12,7 @@ cd places
 cd cmd/places && go build -o places.exe .
 
 # Desktop app (optional)
-cd cmd/places-app && go build -tags production -ldflags "-X main.version=$(git describe --tags --always)" -o places-app.exe .
+cd cmd/places-app && go build -tags production -ldflags "-X main.version=$(git describe --tags --always) -X 'main.buildTime=$(date -u '+%Y-%m-%d %H:%M UTC')' -H windowsgui" -o places-app.exe .
 ```
 
 Copy both binaries somewhere on your `PATH`:

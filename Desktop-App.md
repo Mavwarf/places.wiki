@@ -216,10 +216,10 @@ This approach keeps the frontend simple (vanilla HTML/CSS/JS, no framework) whil
 
 ```bash
 cd cmd/places-app
-go build -tags production -ldflags "-X main.version=$(git describe --tags --always) -H windowsgui" -o places-app.exe .
+go build -tags production -ldflags "-X main.version=$(git describe --tags --always) -X 'main.buildTime=$(date -u '+%Y-%m-%d %H:%M UTC')' -H windowsgui" -o places-app.exe .
 ```
 
-**Important:** The `-tags production` flag is required. Without it, Wails shows an error dialog instead of launching. The `-ldflags` flag injects the version string shown in the status bar; without it, the version displays as "dev".
+**Important:** The `-tags production` flag is required. Without it, Wails shows an error dialog instead of launching. The `-ldflags` flag injects the version string and build timestamp shown in the status bar; without them, the version displays as "dev".
 
 ## Configuration
 
