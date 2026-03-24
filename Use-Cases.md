@@ -213,9 +213,9 @@ The desktop app has **Export** and **Import** buttons in the sort bar for one-cl
 
 ## Pairing with Claude Code
 
-The desktop app has a dedicated **cl** button that continues the last Claude Code session at a directory (`claude --continue`). Shift+click starts a fresh session instead. Tab titles distinguish them: "Claude Code - \<name\> - cont" vs "Claude Code - \<name\> - fresh".
+The desktop app has a dedicated **cl** button that continues the last Claude Code session at a directory (`claude --continue`). Shift+click starts a fresh session (with a confirmation dialog to prevent accidents). Ctrl+click starts a YOLO session with `--dangerously-skip-permissions` (no tool approval prompts). Tab title is "claude \<name\>" with a "YOLO" suffix in YOLO mode.
 
-This is useful when you manage multiple Claude Code sessions across projects — one click to resume where you left off.
+This is useful when you manage multiple Claude Code sessions across projects — one click to resume where you left off, Ctrl+click when you want full autonomy.
 
 ## Dashboard: inline editing
 

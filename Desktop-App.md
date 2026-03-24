@@ -57,7 +57,7 @@ Each place has buttons to open the directory in different contexts:
 | **★/☆** | Toggle favorite status |
 | **D1–D4** | Assign a virtual desktop |
 | **→** | Switch to the assigned virtual desktop (only shown when a desktop is set) |
-| **cl** | Continue last Claude Code session (Shift+click for fresh session) — tab titled "… - cont" or "… - fresh" |
+| **cl** | Continue last Claude session (Shift+click for fresh session with confirmation dialog, Ctrl+click for YOLO mode with `--dangerously-skip-permissions`) — tab titled "claude \<name\>" (+ "YOLO" suffix in YOLO mode) |
 | **dir** | Open Windows Explorer at that directory |
 | **VS** | Open VS Code at that directory |
 | **PS** | Open PowerShell at that directory |
