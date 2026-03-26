@@ -173,7 +173,7 @@ Press **Win+Alt+P** from anywhere to open the places dashboard. If the window is
 
 ### Color themes
 
-Click the theme toggle button in the top-right corner to cycle through 6 color schemes:
+Click the theme toggle button in the top-right corner to cycle through 15 color schemes. Right-click to restore the theme that was active at startup. Click the **...** button for a dropdown picker with live preview on hover.
 
 | Theme | Style |
 |-------|-------|
@@ -183,6 +183,15 @@ Click the theme toggle button in the top-right corner to cycle through 6 color s
 | **Dracula** | Deep purples |
 | **Solarized** | Solarized dark |
 | **Gruvbox** | Warm retro browns |
+| **Catppuccin** | Soft pastels on dark |
+| **Catppuccin Latte** | Soft pastels, light |
+| **One Dark** | Atom's classic dark |
+| **Rose Pine** | Muted warm tones, dark |
+| **Rose Pine Dawn** | Muted warm tones, light |
+| **Kanagawa** | Japanese ink painting |
+| **Everforest** | Earthy greens, dark |
+| **Everforest Light** | Earthy greens, light |
+| **Monokai** | Classic Sublime Text |
 
 Your selection is saved in the browser's localStorage and persists across sessions.
 
