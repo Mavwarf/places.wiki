@@ -55,7 +55,7 @@ Each place has buttons to open the directory in different contexts:
 | Button | Action |
 |--------|--------|
 | **★/☆** | Toggle favorite status |
-| **D1–D4** | Assign a virtual desktop |
+| **D1–D*N*** | Assign a virtual desktop (count detected automatically from Windows) |
 | **→** | Switch to the assigned virtual desktop (only shown when a desktop is set) |
 | **cl** | Continue last Claude session (Shift+click for fresh session with confirmation dialog, Ctrl+click for YOLO mode with `--dangerously-skip-permissions`) — tab titled "claude \<name\>" (+ "YOLO" suffix in YOLO mode) |
 | **dir** | Open Windows Explorer at that directory |
@@ -131,17 +131,21 @@ Each place has a **⋯** button that opens a menu combining several management a
 
 Hidden defaults are stored per place in `places.json` (`hidden_defaults` field) and persist across restarts. Tray menu actions are not affected — they always show all options.
 
+### Recent actions
+
+Click the **Recent** button in the header to toggle a bar showing the last 8 place+action launches (e.g. `places·CL`, `notify·PS`). Click any chip to replay that exact action. Both built-in and custom actions are tracked.
+
+History and toggle state are saved in localStorage and persist across restarts.
+
 ### Window controls
 
-The header includes a **+** button (expand/collapse add form), theme toggle, **pin** (📌), **minimize** (−), and **quit** (×) buttons in the top-right corner.
+The header includes a **+** button (expand/collapse add form), **Recent** (toggle recent bar), theme toggle, and **pin** (📌) in the top-right corner.
 
 | Button | Action |
 |--------|--------|
 | **📌** | Toggle always-on-top — window stays above all other windows |
-| **−** | Minimize the window |
-| **×** | Fully exit the app (same as Shift+close) |
 
-The pin button turns accent-colored when active; the state is saved in localStorage and restored automatically on restart. The quit button turns red on hover. You can also close the window normally — it hides to the system tray instead of exiting.
+The pin button turns accent-colored when active; the state is saved in localStorage and restored automatically on restart. Closing the window (title bar X) fully exits the app.
 
 The window remembers its position and size between sessions (saved to `~/.config/places/window.json`). On first launch it uses the default 1100×600 size. The minimum width is 1000px to ensure all columns display correctly.
 
