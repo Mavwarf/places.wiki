@@ -36,8 +36,11 @@ The sort bar at the top lets you order places by:
 - **Last used** — most recently visited first (default)
 - **Added** — most recently added first
 - **Frecency** — frequency × recency combined; frequently used places that were also used recently rank highest, while old favorites gradually decay (~1 week half-life)
+- **Desktop** — grouped by virtual desktop assignment (D1, D2, ...) with section headers; unassigned places at the bottom
 
 When places have equal sort values (e.g. never-used places sorted by "last used"), they are sorted alphabetically by name as a tiebreaker, so the order stays stable across auto-refreshes.
+
+The **Pin ★** toggle in the filter bar (on by default) floats favorites above non-favorites in all sort modes except desktop sort. Click to disable for pure sort order. State persists across restarts.
 
 ### Favorites
 
@@ -47,6 +50,7 @@ Each place has a clickable star icon (★/☆) to toggle its favorite status. Th
 - Click the ★ to unfavorite
 - Click the ★ chip in the filter bar to filter to favorites only; click again to show all
 - The ★ filter combines with tag filters (AND) — show favorites that also match selected tags
+- The **Pin ★** chip (right side of filter bar) pins favorites to the top regardless of sort order — on by default, click to toggle
 
 ### Action buttons
 
@@ -65,7 +69,7 @@ Each place has buttons to open the directory in different contexts:
 | *custom* | User-defined action buttons (only on assigned places) |
 | **⋯** | Place menu — toggle built-in/custom action visibility, remove place |
 
-Built-in action buttons (cl, dir, VS, PS, >_) only appear for places where the directory exists and the action is not hidden. Right-click any built-in action button to hide it from that place. The star toggle, desktop selector, → button, and ⋯ menu are always shown. Clicking any action button shows a toast notification confirming the launch.
+Built-in action buttons (cl, dir, VS, PS, >_) only appear for places where the directory exists and the action is not hidden. Places pointing to missing directories are highlighted with a red left border and reduced opacity. Right-click any built-in action button to hide it from that place. The star toggle, desktop selector, → button, and ⋯ menu are always shown. Clicking any action button shows a toast notification confirming the launch.
 
 ### Custom actions
 
