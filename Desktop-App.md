@@ -139,19 +139,28 @@ Each place has a **⋯** button that opens a menu combining several management a
 
 - **Built-in action toggles** — checkmarked actions (cl, dir, VS, PS, >_) are visible; click to toggle visibility. You can also right-click a built-in action button directly to hide it.
 - **Custom action toggles** — shown in cyan; checkmarked actions are assigned to this place, click to assign or unassign
+- **Setup notify hooks** — shown in yellow; creates `.claude/settings.json` with Stop/Notification hooks for the notify tool (prompts for a speakable profile name)
 - **Remove place** — shown in red at the bottom; opens a confirmation prompt
 
 Hidden defaults are stored per place in `places.json` (`hidden_defaults` field) and persist across restarts. Tray menu actions are not affected — they always show all options.
 
+### Preferences (gear menu)
+
+The **⚙** button in the header opens a dropdown with global settings:
+
+- **Notify path** — path to `notify.exe` for Claude Code hook setup (one-time config)
+- **Claude shell** — toggle between `cmd` (default) and `powershell` for launching Claude sessions
+- **Manage actions** — opens a dialog to define, delete, and overwrite custom actions; also configure which built-in actions (cl, dir, VS, PS, >_) are shown by default for new places
+
 ### Recent actions
 
-Click the **Recent** button in the header to toggle a bar showing the last 8 place+action launches (e.g. `places·CL`, `notify·PS`). Click any chip to replay that exact action. Both built-in and custom actions are tracked.
+Click the **Recent** button in the header to toggle a bar showing the last 8 place+action launches (e.g. `places·CL`, `notify·PS`). Click any chip to replay that exact action. Right-click a chip to remove it. Both built-in and custom actions are tracked, including Claude mode (YOLO/fresh).
 
-History and toggle state are saved in localStorage and persist across restarts.
+History is synced to the server and also appears in the system tray "Recent" submenu.
 
 ### Window controls
 
-The header includes a **+** button (expand/collapse add form), **Recent** (toggle recent bar), theme toggle, and **pin** (📌) in the top-right corner.
+The header includes a **+** button (expand/collapse add form), **Recent** (toggle recent bar), **Compact** (toggle dense view), theme toggle + picker, **⚙** (preferences), and **pin** (📌) in the top-right corner.
 
 | Button | Action |
 |--------|--------|
@@ -163,7 +172,7 @@ The window remembers its position and size between sessions (saved to `~/.config
 
 ### System Tray
 
-The app lives in the system tray. Closing the window hides it to the tray instead of exiting — the app stays running for quick access.
+The app runs in the system tray with a context menu.
 
 - **Double-click** the tray icon to reopen the dashboard
 - **Left-click** or **right-click** for the context menu:
@@ -171,8 +180,9 @@ The app lives in the system tray. Closing the window hides it to the tray instea
 | Item | Action |
 |------|--------|
 | **Open Dashboard** | Show the main window |
-| **\<place name\>** | Submenu with PowerShell, Claude, cmd, Explorer actions |
-| **Refresh** | Reload places from `places.json` |
+| **Recent** | Submenu with last 8 launched place+action pairs (synced from dashboard) |
+| **Places** | Submenu with all places, each with Claude, Explorer, PS, cmd actions |
+| **Refresh** | Reload places and recent from `places.json` |
 | **Quit** | Fully exit the app |
 
 ### Global hotkey
