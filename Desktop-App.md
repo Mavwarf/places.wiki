@@ -116,6 +116,14 @@ Places can be organized with tags. The app provides full tag management:
 
 Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with the CLI (same `places.json`).
 
+### Compact mode
+
+Click the **Compact** button in the header to toggle a dense single-line view. Each place shows: favorite star, desktop selector, name, tags, stats (use count + last used), and action buttons. Path, notes, and git status are hidden. State persists in localStorage.
+
+### Search-as-you-type
+
+Typing anywhere in the dashboard (when not in an input field) auto-focuses the filter input, so you can start filtering immediately without clicking the search box first.
+
 ### Sticky header
 
 The header section (title bar, sort bar, filter bar) stays fixed at the top of the window while the place list scrolls independently underneath. A full-width border separates the header from the scrollable area, matching the status bar border at the bottom.
