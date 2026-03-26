@@ -150,7 +150,7 @@ The **⚙** button in the header opens a dropdown with global settings:
 
 - **Notify path** — path to `notify.exe` for Claude Code hook setup (one-time config)
 - **Claude shell** — toggle between `cmd` (default) and `powershell` for launching Claude sessions
-- **Manage actions** — opens a dialog to define, delete, and overwrite custom actions; also configure which built-in actions (cl, dir, VS, PS, >_) are shown by default for new places
+- **Manage actions** — opens a dialog to define, edit, delete, and overwrite custom actions; configure which built-in actions (cl, dir, VS, PS, >_) are shown by default for new places; toggle which custom actions are auto-assigned to new places
 
 ### Recent actions
 
