@@ -158,6 +158,9 @@ The **⚙** button in the header opens a dropdown organized into sections:
 **Actions:**
 - **Manage custom actions** — define, edit, delete custom actions; configure default built-in and custom actions for new places; browse for executables with native file picker
 
+**Monitoring:**
+- **Detect running sessions** — when on, scans for active Claude and VS Code sessions every 5 seconds. Running sessions show a green glow on action buttons, recent chips, and favorite chips. Tooltip shows which desktop the session is on. Off by default to avoid background process scanning
+
 **Integration:**
 - **Notify path** — path to `notify.exe` for Claude Code hook setup
 
