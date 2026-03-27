@@ -157,7 +157,9 @@ The **⚙** button in the header opens a dropdown with global settings:
 
 Click the **Recent** button in the header to toggle a bar showing the last 8 place+action launches (e.g. `places·CL`, `notify·PS`). Click any chip to replay that exact action. Right-click a chip to remove it. Both built-in and custom actions are tracked, including Claude mode (YOLO/fresh).
 
-History is synced to the server and also appears in the system tray "Recent" submenu.
+**Ctrl+click** a recent chip to pin it as a **favorite action** (★). Favorites appear to the right of recents with a yellow tint and star icon. They are permanent — never pushed out by new recent entries. Right-click a favorite to remove it.
+
+Both recent and favorite actions are synced to the server and appear in the system tray ("Favorites" and "Recent" submenus).
 
 ### Window controls
 
