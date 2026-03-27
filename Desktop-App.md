@@ -69,7 +69,7 @@ Each place has buttons to open the directory in different contexts:
 | *custom* | User-defined action buttons (only on assigned places) |
 | **⋯** | Place menu — toggle built-in/custom action visibility, remove place |
 
-Built-in action buttons (cl, dir, VS, PS, >_) only appear for places where the directory exists and the action is not hidden. Places pointing to missing directories are highlighted with a red left border and reduced opacity. Right-click any built-in action button to hide it from that place. The star toggle, desktop selector, → button, and ⋯ menu are always shown. Clicking any action button shows a toast notification confirming the launch.
+Built-in action buttons (cl, dir, VS, PS, >_) only appear for places where the directory exists and the action is not hidden. Places pointing to missing directories are highlighted with a red left border and reduced opacity. A **health dot** before each place name shows git status at a glance: green (clean), yellow (dirty), red (missing dir), hidden for non-git places. Right-click any built-in action button to hide it from that place. The star toggle, desktop selector, → button, and ⋯ menu are always shown. Clicking any action button shows a toast notification confirming the launch.
 
 ### Custom actions
 
@@ -81,6 +81,8 @@ Places can have user-defined action buttons beyond the built-in cl/dir/VS/PS/>_ 
 - Click the **⋯** menu to assign or unassign custom actions (checkmarked items are assigned)
 - The `{path}` placeholder is replaced with the directory, `{name}` with the place's shortcut name
 - Custom actions also appear in the system tray submenu for each place
+
+Custom actions can also be defined from the dashboard via **⚙ → Manage actions**. The **…** button next to the command input opens a native file picker that auto-fills the command template (e.g. `start "" "C:\...\app.exe" "{path}"`) and suggests a name and label from the executable filename.
 
 See **[CLI Reference](CLI-Reference)** for `p action add/rm/list/assign/unassign` commands.
 
