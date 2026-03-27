@@ -148,12 +148,18 @@ Hidden defaults are stored per place in `places.json` (`hidden_defaults` field) 
 
 ### Preferences (gear menu)
 
-The **⚙** button in the header opens a dropdown with global settings:
+The **⚙** button in the header opens a dropdown organized into sections:
 
-- **Notify path** — path to `notify.exe` for Claude Code hook setup (one-time config)
-- **Claude shell** — toggle between `cmd` (default) and `powershell` for launching Claude sessions
-- **Set tab title** — when on, the terminal tab keeps the custom "claude \<name\>" title; when off (default), Claude Code can update the tab with status indicators (thinking, editing, etc.)
-- **Manage actions** — opens a dialog to define, edit, delete, and overwrite custom actions; configure which built-in actions (cl, dir, VS, PS, >_) are shown by default for new places; toggle which custom actions are auto-assigned to new places
+**Claude:**
+- **Shell** — toggle between `cmd` (default) and `powershell` for launching Claude sessions
+- **Custom tab title** — when on, the terminal tab keeps "claude \<name\>"; when off (default), Claude shows status indicators
+- **Effort level** — set the default Claude effort (low/medium/high/max); medium is the default. Per-place overrides are available in each place's **⋯** menu
+
+**Actions:**
+- **Manage custom actions** — define, edit, delete custom actions; configure default built-in and custom actions for new places; browse for executables with native file picker
+
+**Integration:**
+- **Notify path** — path to `notify.exe` for Claude Code hook setup
 
 ### Recent actions
 
