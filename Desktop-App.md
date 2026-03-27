@@ -171,10 +171,11 @@ Both recent and favorite actions are synced to the server and appear in the syst
 
 ### Window controls
 
-The header includes a **+** button (expand/collapse add form), **Recent** (toggle recent bar), **Compact** (toggle dense view), theme toggle + picker, **⚙** (preferences), and **pin** (📌) in the top-right corner.
+The header includes a **+** button (expand/collapse add form), **Recent** (toggle recent bar), **Compact** (toggle dense view), theme toggle + picker, **⚙** (preferences), **🌐** (all desktops), and **📌** (pin on top) in the top-right corner.
 
 | Button | Action |
 |--------|--------|
+| **🌐** | Show on all virtual desktops (like Discord) — persisted across restarts |
 | **📌** | Toggle always-on-top — window stays above all other windows |
 
 The pin button turns accent-colored when active; the state is saved in localStorage and restored automatically on restart. Closing the window (title bar X) fully exits the app.
