@@ -159,7 +159,7 @@ The **⚙** button in the header opens a dropdown organized into sections:
 - **Manage custom actions** — define, edit, delete custom actions; configure default built-in and custom actions for new places; browse for executables with native file picker
 
 **Monitoring:**
-- **Detect running sessions** — when on, scans for active sessions every 5 seconds for all action types: Claude, VS Code, PowerShell, cmd, Explorer, and custom actions. Running sessions show a green glow on action buttons, recent chips, and favorite chips. Tooltip shows which desktop the session is on. Off by default to avoid background process scanning
+- **Detect running sessions** — when on, scans for active sessions every 5 seconds for all action types: Claude, VS Code, PowerShell, cmd, Explorer, and custom actions. Running sessions show a green glow on action buttons, recent chips, and favorite chips. Tooltip shows which desktop the session is on, elapsed time (e.g. "2h 14m"), and today's total. Session times are recorded in a SQLite database (`~/.config/places/sessions.db`) with crash recovery. Off by default to avoid background process scanning
 
 **Integration:**
 - **Notify path** — path to `notify.exe` for Claude Code hook setup
