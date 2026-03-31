@@ -228,9 +228,9 @@ Press **Win+Alt+P** from anywhere to open the places dashboard. If the window is
 
 Click the **🎨** palette button to open a multi-column theme picker grouped by category (Dark, Warm, Light) with live preview on hover. 31 themes available:
 
-**Dark:** Tokyo Night (default), Nord, Dracula, Solarized, One Dark, Catppuccin, Kanagawa, Monokai, GitHub Dark, Night Owl, Cobalt2
-**Warm:** Gruvbox, Rose Pine, Everforest, Synthwave, Poimandres, Vesper, Palenight, Horizon, Flexoki Dark, Ayu Dark
-**Light:** Light, Catppuccin Latte, Rose Pine Dawn, Everforest Light, Ayu Light, GitHub Light, Flexoki Light, High Contrast Light
+**Dark (14):** High Contrast, Ayu Dark, Flexoki, Vesper, GitHub Dark, Night Owl, Cobalt2, Rose Pine, Dark, Tokyo Night, Poimandres, Horizon, Catppuccin, Kanagawa
+**Warm (12):** Material, Monokai, Gruvbox, Dracula, One Dark, Synthwave, Palenight, Solarized, Everforest, Nord, Zenburn
+**Light (12):** Light, High Contrast Light, GitHub Light, Catppuccin Latte, Rose Dawn, Everforest Light, Flexoki Light, Solarized Light, One Light, Quiet Light, Alabaster, Ayu Light
 | **Everforest** | Earthy greens, dark |
 | **Everforest Light** | Earthy greens, light |
 | **Monokai** | Classic Sublime Text |
