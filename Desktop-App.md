@@ -40,7 +40,7 @@ The sort bar at the top lets you order places by:
 
 When places have equal sort values (e.g. never-used places sorted by "last used"), they are sorted alphabetically by name as a tiebreaker, so the order stays stable across auto-refreshes.
 
-The **Pin ★** toggle in the filter bar (on by default) floats favorites above non-favorites in all sort modes except desktop sort. Click to disable for pure sort order. State persists across restarts.
+The **Pin ★** toggle in the sort bar (on by default) floats favorites above non-favorites in all sort modes except desktop sort. Click to disable for pure sort order. State persists across restarts.
 
 ### Favorites
 
@@ -50,7 +50,7 @@ Each place has a clickable star icon (★/☆) to toggle its favorite status. Th
 - Click the ★ to unfavorite
 - Click the ★ chip in the filter bar to filter to favorites only; click again to show all
 - The ★ filter combines with tag filters (AND) — show favorites that also match selected tags
-- The **Pin ★** chip (right side of filter bar) pins favorites to the top regardless of sort order — on by default, click to toggle
+- The **Pin ★** chip (in the sort bar) pins favorites to the top regardless of sort order — on by default, click to toggle
 
 ### Action buttons
 
@@ -61,11 +61,11 @@ Each place has buttons to open the directory in different contexts:
 | **★/☆** | Toggle favorite status |
 | **D1–D*N*** | Assign a virtual desktop (count detected automatically from Windows) |
 | **→** | Switch to the assigned virtual desktop (only shown when a desktop is set) |
-| **cl** | Continue last Claude session (Shift+click for fresh session with confirmation dialog, Ctrl+click for YOLO mode with `--dangerously-skip-permissions`) — tab titled "claude \<name\>" (+ "YOLO" suffix in YOLO mode) |
-| **dir** | Open Windows Explorer at that directory |
+| **cl** | Continue last Claude session (Shift+click for fresh session, Ctrl/Cmd+click for YOLO mode with `--dangerously-skip-permissions`) — tab titled "claude \<name\>" (+ "YOLO" suffix in YOLO mode) |
+| **dir** / **📁** | Open Explorer (Windows) or Finder (macOS) at that directory |
 | **VS** | Open VS Code at that directory |
-| **PS** | Open PowerShell at that directory |
-| **>_** | Open cmd.exe at that directory |
+| **PS** / **>_** | Open PowerShell/cmd (Windows) or Terminal/iTerm2 (macOS) at that directory |
+| *custom* | User-defined action buttons (only on assigned places) |
 | *custom* | User-defined action buttons (only on assigned places) |
 | **⋯** | Place menu — toggle built-in/custom action visibility, remove place |
 
@@ -112,11 +112,26 @@ Places can be organized with tags. The app provides full tag management:
 
 - **Tag badges** — each place shows its tags as accent-colored chips
 - **Remove tag** — click the **×** on a tag badge to remove it
-- **Add tag** — click the **+** button on a place to add a tag via prompt
-- **Filter bar** — a row of chips appears between the sort bar and the place list. The ★ chip filters to favorites; tag chips are toggleable (left-click to include, right-click to exclude — excluded tags show red with strikethrough); the **Git dirty** chip shows only places with uncommitted changes. A **text filter** input lets you search by name, path, or note (case-insensitive). Multiple tags can be active simultaneously — places matching **any** active tag are shown. A **Clear** button appears when any filter is active and resets all filters (including the text input). The bulk **Update git** button on the right refreshes git status for all currently visible places.
+- **Add tag** — click the **+** button on a place to add a tag via custom dialog
+- **Filter bar** — shown above the sort bar. The ★ chip filters to favorites; the top 5 most-used tag chips are shown directly, with remaining tags in a **...** overflow menu (inline toggle keeps menu open). Left-click to include, right-click to exclude (red + strikethrough). The **Git dirty** chip shows only places with uncommitted changes. A **text filter** input lets you search by name, path, or note (case-insensitive). Multiple active tags use **AND** logic — places must match all selected tags. A **Clear** button is always visible (dimmed when inactive). The bulk **Update git** button on the right refreshes git status for all currently visible places.
 - **Tags on add** — the add form includes a comma-separated tags input field
 
 Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with the CLI (same `places.json`).
+
+### Session history
+
+Click the **Sessions** button in the header to switch to a time tracking view. This shows a timeline of all recorded sessions (requires "Detect running sessions" to be enabled in preferences):
+
+- **Today / This week** navigation with total duration
+- **Summary cards** per place showing accumulated time
+- **Timeline bars** grouped by place per day, color-coded by action type
+- Nearby sessions (within 5 minutes) are merged into single bars
+- Detailed tooltips on bars show action, time range, duration, and merge count
+- Hides the sort/filter/recent/compact UI while active
+
+### Draggable columns
+
+Column widths in both normal and compact mode can be adjusted by dragging the dividers between columns. Drag handles are always visible as subtle lines. Widths are saved in localStorage and persist across restarts. Paired inverse resize on right columns prevents layout shift.
 
 ### Compact mode
 
@@ -151,8 +166,9 @@ Hidden defaults are stored per place in `places.json` (`hidden_defaults` field) 
 The **⚙** button in the header opens a dropdown organized into sections:
 
 **Claude:**
-- **Shell** — toggle between `cmd` (default) and `powershell` for launching Claude sessions
-- **Custom tab title** — when on, the terminal tab keeps "claude \<name\>"; when off (default), Claude shows status indicators
+- **Shell** — Windows: toggle between `cmd` (default) and `powershell`; macOS: toggle between iTerm2 (if detected) and Terminal.app
+- **Custom tab title** — when on, the terminal tab keeps "claude \<name\>"; when off (default), Claude shows status indicators (Windows only)
+- **Confirm fresh session** — when on, Shift+click on CL shows a confirmation dialog before starting a fresh session
 - **Effort level** — set the default Claude effort (low/medium/high/max); medium is the default. Per-place overrides are available in each place's **⋯** menu
 
 **Actions:**
@@ -166,7 +182,7 @@ The **⚙** button in the header opens a dropdown organized into sections:
 
 ### Recent actions
 
-Click the **Recent** button in the header to toggle a bar showing the last 8 place+action launches (e.g. `places·CL`, `notify·PS`). Click any chip to replay that exact action. Right-click a chip to remove it. Both built-in and custom actions are tracked, including Claude mode (YOLO/fresh).
+Click the **Recent** button in the header to toggle a bar docked to the bottom of the window (above the status bar) showing the last 8 place+action launches (e.g. `places·CL`, `notify·PS`). Click any chip to replay that exact action. Right-click a chip to remove it. Both built-in and custom actions are tracked, including Claude mode (YOLO/fresh).
 
 **Ctrl+click** a recent chip to pin it as a **favorite action** (★). Favorites appear to the right of recents with a yellow tint and star icon. They are permanent — never pushed out by new recent entries. Right-click a favorite to remove it.
 
@@ -174,7 +190,7 @@ Both recent and favorite actions are synced to the server and appear in the syst
 
 ### Window controls
 
-The header includes a **+** button (expand/collapse add form), **Recent** (toggle recent bar), **Compact** (toggle dense view), theme toggle + picker, **⚙** (preferences), **🌐** (all desktops), and **📌** (pin on top) in the top-right corner.
+The header includes **Sessions** and **+** on the left side; **Recent**, **Compact**, **🎨** (theme picker), **⚙** (preferences), **🌐** (all desktops, Windows only), and **📌** (pin on top, Windows only) on the right side. macOS hides Windows-only buttons.
 
 | Button | Action |
 |--------|--------|
@@ -183,7 +199,7 @@ The header includes a **+** button (expand/collapse add form), **Recent** (toggl
 
 The pin button turns accent-colored when active; the state is saved in localStorage and restored automatically on restart. Closing the window (title bar X) fully exits the app.
 
-The window remembers its position and size between sessions (saved to `~/.config/places/window.json`). On first launch it uses the default 1100×600 size. The minimum width is 1000px to ensure all columns display correctly.
+The window remembers its position and size between sessions (saved to `~/.config/places/window.json`). On first launch it uses the default 1100×600 size. The minimum width is 700px.
 
 ### System Tray
 
@@ -210,22 +226,11 @@ Press **Win+Alt+P** from anywhere to open the places dashboard. If the window is
 
 ### Color themes
 
-Click the theme toggle button in the top-right corner to cycle through 15 color schemes. Right-click to restore the theme that was active at startup. Click the **...** button for a dropdown picker with live preview on hover.
+Click the **🎨** palette button to open a multi-column theme picker grouped by category (Dark, Warm, Light) with live preview on hover. 31 themes available:
 
-| Theme | Style |
-|-------|-------|
-| **Dark** | Tokyo Night (default) |
-| **Light** | Light backgrounds, dark text |
-| **Nord** | Cool blues |
-| **Dracula** | Deep purples |
-| **Solarized** | Solarized dark |
-| **Gruvbox** | Warm retro browns |
-| **Catppuccin** | Soft pastels on dark |
-| **Catppuccin Latte** | Soft pastels, light |
-| **One Dark** | Atom's classic dark |
-| **Rose Pine** | Muted warm tones, dark |
-| **Rose Pine Dawn** | Muted warm tones, light |
-| **Kanagawa** | Japanese ink painting |
+**Dark:** Tokyo Night (default), Nord, Dracula, Solarized, One Dark, Catppuccin, Kanagawa, Monokai, GitHub Dark, Night Owl, Cobalt2
+**Warm:** Gruvbox, Rose Pine, Everforest, Synthwave, Poimandres, Vesper, Palenight, Horizon, Flexoki Dark, Ayu Dark
+**Light:** Light, Catppuccin Latte, Rose Pine Dawn, Everforest Light, Ayu Light, GitHub Light, Flexoki Light, High Contrast Light
 | **Everforest** | Earthy greens, dark |
 | **Everforest Light** | Earthy greens, light |
 | **Monokai** | Classic Sublime Text |
@@ -262,12 +267,31 @@ The app uses the same hybrid architecture as notify-app:
 
 This approach keeps the frontend simple (vanilla HTML/CSS/JS, no framework) while providing native window chrome and taskbar integration.
 
+## macOS Support
+
+The desktop app runs natively on macOS with OS-aware adaptations:
+
+- **Action buttons** adapt to macOS: 📁 (Finder) instead of dir, >_ (Terminal/iTerm2) instead of PS/cmd
+- **iTerm2** auto-detected; preference toggle to switch between iTerm2 and Terminal.app
+- **Cmd+click** for YOLO mode (instead of Ctrl+click on Windows)
+- **Running session detection** uses `ps` + `lsof` instead of Windows wmic
+- **Hidden Windows-only UI**: virtual desktop selector, system tray, pin-on-top, pin-all-desktops, global hotkey
+- **Custom dialogs** replace native `confirm()`/`prompt()` which don't work in Wails WebView on macOS
+
 ## Build
 
+**Windows:**
 ```bash
 cd cmd/places-app
 go build -tags production -ldflags "-X main.version=$(git describe --tags --always) -X 'main.buildTime=$(date -u '+%Y-%m-%d %H:%M UTC')' -H windowsgui" -o places-app.exe .
 ```
+
+**macOS:**
+```bash
+make mac
+```
+
+The Makefile builds both CLI and app, installs to `~/.local/bin`, and creates a `.app` bundle.
 
 **Important:** The `-tags production` flag is required. Without it, Wails shows an error dialog instead of launching. The `-ldflags` flag injects the version string and build timestamp shown in the status bar; without them, the version displays as "dev".
 
