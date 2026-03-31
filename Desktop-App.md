@@ -120,7 +120,7 @@ Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with t
 
 ### Session history
 
-Click the **Sessions** button in the header to switch to a time tracking view. This shows a timeline of all recorded sessions (requires "Detect running sessions" to be enabled in preferences):
+Click the **Sessions** button in the header (or press **F3**) to switch to a time tracking view. This shows a timeline of all recorded sessions (requires "Detect running sessions" to be enabled in preferences):
 
 - **Today / This week** navigation with total duration
 - **Summary cards** per place showing accumulated time
@@ -239,7 +239,7 @@ Your selection is saved in the browser's localStorage and persists across sessio
 
 ### Screenshot mode
 
-Press **S** (when not focused on an input field) to toggle screenshot mode. A yellow **"screenshot"** badge appears in the header when active.
+Press **F2** to toggle screenshot mode. A yellow **"screenshot"** badge appears in the header when active — click it to exit.
 
 | What | Behavior |
 |------|----------|
@@ -247,7 +247,7 @@ Press **S** (when not focused on an input field) to toggle screenshot mode. A ye
 | **Work-tagged places** | Directory paths are also anonymized — keeps the `C:\dev\repos\` prefix but replaces the rest with fake project names |
 | **Non-work places** | Paths are shown as-is |
 
-Mappings are stored in localStorage so the same real name always maps to the same fake name. Press **S** again to toggle off.
+Mappings are stored in localStorage so the same real name always maps to the same fake name. Press **F2** again or click the badge to toggle off.
 
 ### Status bar
 
