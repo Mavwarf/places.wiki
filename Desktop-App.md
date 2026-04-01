@@ -124,10 +124,16 @@ Tags are lowercase, deduplicated, and sorted alphabetically. Changes sync with t
 
 Click the **Sessions** button in the header (or press **F3**) to switch to a time tracking view. This shows a timeline of all recorded sessions (requires "Detect running sessions" to be enabled in preferences):
 
-- **Today / This week** navigation with total duration
-- **Summary cards** per place showing accumulated time
-- **Timeline bars** grouped by place per day, color-coded by action type
+- **Day / Week toggle** — switch between single-day and full-week views
+- **◀ / ▶ navigation** — step by day or week; **Today** button jumps back to current day
+- **Day mode** — day-by-day sections with time-of-day bar scaling
+- **Week mode** — single Mon–Sun timeline bar with day labels; tooltips include date+time
+- **"All" combined row** — merges overlapping sessions across places, showing actual working time without double-counting parallel sessions
+- **De-overlapped totals** — grand total, day totals, and "All" row all exclude overlapping time
+- **Summary cards** per place showing accumulated time (compact layout with action breakdown in tooltip)
+- **Timeline bars** grouped by place, color-coded by action type
 - Nearby sessions (within 5 minutes) are merged into single bars
+- Sessions shorter than 60 seconds are filtered out
 - Detailed tooltips on bars show action, time range, duration, and merge count
 - Hides the sort/filter/recent/compact UI while active
 
