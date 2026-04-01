@@ -28,6 +28,8 @@ Auto-refresh (every 3 seconds) is paused while any inline input, dropdown, or se
 
 **Git status** — on startup, git status is automatically fetched for all places in parallel. The colored badge appears to the left of the **git** button (green ✓ for clean, yellow ● for dirty, red for errors like non-git directories). Click the **git** button to refresh a single place. Results are cached client-side and persist across auto-refreshes until page reload. The bulk **Update git** button in the filter bar refreshes all currently visible (filtered) places.
 
+**Multi-repo places** — if a place directory isn't itself a git repo but contains sub-repos (up to 2 levels deep), the badge shows an aggregate like "2 repos: 1 clean, 1 dirty". The tooltip lists each sub-repo with its branch and changed files. The health dot and git dirty filter work for both single-repo and multi-repo places.
+
 ### Sorting
 
 The sort bar at the top lets you order places by:
