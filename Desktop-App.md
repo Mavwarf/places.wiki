@@ -187,6 +187,7 @@ The **⚙** button in the header opens a dropdown organized into sections:
 
 **Integration:**
 - **Notify path** — path to `notify.exe` for Claude Code hook setup
+- **Open config folder** — opens `~/.config/places/` in the file explorer
 
 ### Recent actions
 
