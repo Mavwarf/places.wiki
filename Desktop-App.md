@@ -126,7 +126,7 @@ Click the **Sessions** button in the header (or press **F3**) to switch to a tim
 
 - **Day / Week toggle** — switch between single-day and full-week views
 - **◀ / ▶ navigation** — step by day or week; **Today** button jumps back to current day
-- **Day mode** — day-by-day sections with time-of-day bar scaling
+- **Day mode** — day-by-day sections with time-of-day bar scaling; each day header shows start time, end time, and project count
 - **Week mode** — single Mon–Sun timeline bar with day labels; tooltips include date+time
 - **"All" combined row** — merges overlapping sessions across places, showing actual working time without double-counting parallel sessions
 - **De-overlapped totals** — grand total, day totals, and "All" row all exclude overlapping time
